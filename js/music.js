@@ -84,7 +84,14 @@ const Music = (() => {
     } else {
       playing = true;
       if (mode === 'file' && audioEl) audioEl.play();
-      else { master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.1); startSynth(); }
+      else {
+        // fresh output so notes queued before muting stay silent
+        master.disconnect();
+        master = ctx.createGain();
+        master.gain.value = 0.9;
+        master.connect(ctx.destination);
+        startSynth();
+      }
     }
     return playing;
   }
