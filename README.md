@@ -8,16 +8,16 @@ Built with plain HTML, CSS and JavaScript plus [GSAP](https://gsap.com/) (animat
 
 1. **Click to open my heart**: a pulsing locked heart.
 2. **Cuteness loading…**: the progress bar goes past 100% to "CUTENESS OVERFLOW".
-3. **Heart unlocked**: flip cards with planned couple activities (romantic walk, Rahul's secret-recipe pho, cooking, hiking, scuba diving, movies, piano and more). An animated pointer shows where to tap.
+3. **Heart unlocked**: flip cards with couple goals (moonlight walks, Rahul's secret-recipe Pho, Mars, cherry blossoms, snowman, aurora, Antarctic penguins and more). An animated pointer shows where to tap.
 4. **The fake crisis**: Andromeda's alien fleet invades Earth out of jealousy, and an angry cat-general yells "NEIN!".
-5. **The dossier**: a top secret file revealing the "suspect" is the Goddess of Cuteness hiding on Earth as a low-key Vietnamese teacher.
-6. **Security quiz**: silly questions where every answer is correct (kkk, Okiiii, Ahnthuism, Hinata…).
+5. **The dossier**: a scanner analyses the reader (identity: Ahn Thu, location: Saigon), then a top secret file revealing the "suspect" is the Goddess of Cuteness hiding on Earth as a low-key Vietnamese teacher.
+6. **Security quiz**: silly questions where every answer is correct, ending with an Ahnthuism checklist that unlocks only when every box is ticked.
 7. **The plot twist**: Andromeda, the UN and NASA all request Ahn Thu to accept Rahul as her boyfriend and save Earth together.
 8. **Love letter**: an envelope opens to a poetic letter with mandala decorations.
-9. **The question**: the No button dodges all over the screen, and every miss makes Okiii bigger and shinier.
-10. **Celebration**: music, confetti, a dancing cat, and a 3D particle swarm that converges into her photo (tap to replay).
+9. **The question** (no Back button): the No button dodges all over the screen, and every miss makes Okiii bigger and shinier.
+10. **Celebration**: music, confetti, a dancing cat, and a 3D particle swarm that converges into her photo, plus a song picker with 10 YouTube songs. No Back button here.
 
-A ← Back button (top left) returns to the previous page.
+A ← Back button (top left) returns to the previous page, except on the final question and celebration.
 
 ## Run it
 
