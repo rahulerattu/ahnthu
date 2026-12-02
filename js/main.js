@@ -7,7 +7,7 @@
   /* ---------------- Background floaters ---------------- */
   const bg = $('#bg-layer');
   const floaterSets = {
-    cute: ['💗', '🌸', '💕', '🎀', '✨', '🍜', '🍣', '🍱', '💖', '🎹', '🌷'],
+    cute: ['💗', '🌸', '💕', '🎀', '✨', '🍜', '💖', '🎹', '🌷', '👑'],
     space: ['⭐', '✨', '🛸', '🌟', '💫'],
     party: ['💖', '🎉', '💕', '🎊', '🌸', '😻', '💗', '✨'],
   };
@@ -29,8 +29,17 @@
 
   /* ---------------- Page navigation ---------------- */
   let currentPage = $('#page-landing');
-  async function go(id) {
+  const pageLeave = {};
+  const history = [];
+  const noBackPages = ['page-landing', 'page-loading'];
+  const backBtn = $('#back-btn');
+  let navigating = false;
+  async function go(id, { back = false } = {}) {
+    if (navigating || id === currentPage.id) return;
+    navigating = true;
     const next = document.getElementById(id);
+    if (!back && currentPage.id !== 'page-loading') history.push(currentPage.id);
+    (pageLeave[currentPage.id] || (() => {}))();
     if (hasGSAP) await gsap.to(currentPage, { opacity: 0, scale: 0.94, duration: 0.45, ease: 'power2.in' });
     currentPage.classList.remove('active');
     currentPage.style.opacity = '';
@@ -40,15 +49,23 @@
     currentPage = next;
     floaterMode = next.classList.contains('dark') ? 'space' : id === 'page-yes' ? 'party' : 'cute';
     if (hasGSAP) gsap.fromTo(next, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)', clearProps: 'transform,opacity' });
+    backBtn.classList.toggle('hidden', noBackPages.includes(id));
+    navigating = false;
     (pageEnter[id] || (() => {}))();
   }
+  backBtn.addEventListener('click', () => {
+    if (history.length) go(history.pop(), { back: true });
+  });
 
   async function typeText(el, text, speed = 28) {
+    const token = (el._typeToken = {});
     el.textContent = '';
     for (const ch of text) {
+      if (el._typeToken !== token) return false;
       el.textContent += ch;
       await sleep(ch === '\n' ? speed * 6 : speed);
     }
+    return el._typeToken === token;
   }
 
   /* ---------------- Page 1: Landing ---------------- */
@@ -57,6 +74,10 @@
     gsap.from('.heart-btn', { scale: 0, duration: 1, delay: 0.4, ease: 'elastic.out(1, .5)' });
     gsap.from('.kitty-corner', { scale: 0, rotate: 180, duration: 1, delay: 0.7, stagger: 0.2, ease: 'back.out(2)' });
   }
+  pageEnter['page-landing'] = () => {
+    $('.heart-lock').textContent = '🔒';
+    if (hasGSAP) gsap.fromTo('#heart-btn', { scale: 0, opacity: 1 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1, .5)', clearProps: 'transform' });
+  };
   $('#heart-btn').addEventListener('click', () => {
     Music.unlock();
     Music.beep(988, 0.15, 'sine', 0.08);
@@ -70,9 +91,9 @@
     [0, 'Initializing heart.exe ...'],
     [12, 'Downloading Pho recipes 🍜 ...'],
     [24, 'Calibrating Hinata hairstyle ✨ ...'],
-    [36, 'Ironing Hello Kitty dress 🎀 ...'],
+    [36, 'Ironing Hello Kitty pajama 🎀 ...'],
     [48, 'Tuning the piano 🎹 ...'],
-    [60, 'Translating poems into Vietnamese 📜 ...'],
+    [60, 'Scanning for divine cuteness... goddess detected 👑 ...'],
     [72, 'Counting every "kkk" 😆 ...'],
     [86, 'Almost there... Okiiii? 🥺'],
     [100, '100%?! Wait... it keeps going!! 😳'],
@@ -84,6 +105,8 @@
     const bar = $('#progress-bar'), num = $('#progress-num'), msg = $('#loading-msg'), wrap = $('.progress-wrap');
     const state = { v: 0 };
     let shownMsg = -1;
+    $('#overflow-warning').classList.add('hidden');
+    num.style.color = ''; num.style.transform = '';
     const update = () => {
       const v = Math.round(state.v);
       num.textContent = v + '%';
@@ -117,8 +140,7 @@
   /* ---------------- Page 3: Activities ---------------- */
   const activities = [
     ['🌙', 'Romantic walk', 'Slow walks under the moon, holding hands. You talk, I listen and secretly stare at you.'],
-    ['🍜', 'Eating Pho together', 'A Pho date with my Pho. Extra herbs for you, extra love from me.'],
-    ['🍣', 'Sushi & Bibimbap night', 'A three-country food tour: Vietnam, Japan and Korea. You pick, I pay.'],
+    ['🍜', 'Pho night', 'Rahul cooks Pho with his secret recipe for his Pho. Extra herbs for you, extra love from me.'],
     ['📚', 'Learn together', 'Library dates. You teach me Vietnamese, I try my best (and fail cutely).'],
     ['👩‍🍳', 'Cook together', 'Your recipes, my chopping skills, and a kitchen full of laughter (kkk).'],
     ['🏔️', 'Hiking in the mountains', 'Climbing to the top so I can shout "AHN THU IS THE BEST" from up high.'],
@@ -126,10 +148,9 @@
     ['🎬', 'Movie nights', 'Blankets, popcorn, and you pick the movie. I promise not to fall asleep.'],
     ['🎹', 'Piano evenings', 'You play, I clap like your number one fan. Maybe one duet someday?'],
     ['✈️', 'Travel the world', 'Passports ready! New cities, new food, the same favourite person.'],
-    ['🌿', 'Henna tattoo date', 'Matching henna designs. Yours will look prettier, obviously.'],
     ['💌', 'Love letters', 'A handwritten love letter for you, full of poetry. Every week. Promise.'],
     ['🔭', 'Stargazing', 'Looking at the Andromeda galaxy together and waving at the jealous aliens.'],
-    ['📝', 'Study buddies', 'Top of the class + one very motivated student = unstoppable team.'],
+    ['😊', 'Daily Ahnthuism', 'The main objective of Ahnthuism: make Ahn Thu smile. Every single day. 🙏'],
   ];
   const cardsEl = $('#activity-cards');
   activities.forEach(([emoji, title, desc]) => {
@@ -147,18 +168,28 @@
       back.setAttribute('aria-hidden', !flipped);
     };
     sync();
-    const flip = () => { card.classList.toggle('flipped'); sync(); Music.beep(1200, 0.06, 'sine', 0.05); };
+    const flip = () => {
+      card.classList.toggle('flipped'); sync(); Music.beep(1200, 0.06, 'sine', 0.05);
+      cardsEl.querySelectorAll('.tap-pointer').forEach((p) => p.remove());
+    };
     card.addEventListener('click', flip);
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
     cardsEl.appendChild(card);
   });
   pageEnter['page-activities'] = () => {
+    if (!cardsEl.querySelector('.flipped') && !cardsEl.querySelector('.tap-pointer')) {
+      const pointer = document.createElement('span');
+      pointer.className = 'tap-pointer';
+      pointer.setAttribute('aria-hidden', 'true');
+      pointer.textContent = '👆';
+      cardsEl.firstElementChild.appendChild(pointer);
+    }
     if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 90, origin: { y: 0.3 }, colors: ['#ff8fab', '#ff3b6b', '#ffe0ea', '#e6d8ff'] });
     if (hasGSAP) gsap.from('.card', { y: 60, opacity: 0, rotate: () => (Math.random() - 0.5) * 30, duration: 0.7, stagger: 0.07, ease: 'back.out(1.8)', clearProps: 'transform' });
   };
   $('#to-crisis').addEventListener('click', () => go('page-crisis'));
 
-  /* ---------------- Page 4: Step 1 — Fake crisis ---------------- */
+  /* ---------------- Page 4: Fake crisis ---------------- */
   pageEnter['page-crisis'] = async () => {
     for (let i = 0; i < 4; i++) setTimeout(() => Music.beep(i % 2 ? 520 : 780, 0.25, 'sawtooth', 0.04), i * 300);
     if (hasGSAP) gsap.from('.meme-box.angry', { scale: 0, rotate: -30, duration: 0.8, delay: 0.4, ease: 'back.out(2)' });
@@ -169,21 +200,24 @@
   };
   $('#to-dossier').addEventListener('click', () => go('page-dossier'));
 
-  /* ---------------- Page 5: Step 2 — Dossier ---------------- */
+  /* ---------------- Page 5: Dossier ---------------- */
   const dossier = [
     ['NAME', 'Ahn Thu'],
     ['CODENAME', '"PHO" 🍜 (assigned by Agent Rahul)'],
-    ['OCCUPATION', 'Vietnamese teacher. Officially rated "Flawless Teacher" ⭐⭐⭐⭐⭐'],
+    ['TRUE IDENTITY', 'Goddess of Cuteness 👑, hiding on Earth'],
+    ['COVER IDENTITY', 'Low-key Vietnamese teacher. Officially rated "Flawless Teacher" ⭐⭐⭐⭐⭐'],
     ['RANK', '#1, top of the class 🏆. Smart, very hardworking'],
     ['STUDIES', 'Literature. Speaks in poetry when no one is watching 📜'],
     ['APPEARANCE', 'Most beautiful girl in the universe. Hinata-style hair 💜'],
-    ['UNIFORM', 'Often seen in a Hello Kitty dress 🎀'],
+    ['LAST SEEN', 'In a Hello Kitty pajama 🎀'],
     ['PERSONALITY', 'Simple, gentle and shy, just like Hinata 🌸'],
-    ['SKILLS', 'Piano 🎹, travelling ✈️, studying 📚, henna art 🌿'],
-    ['FUEL', 'Pho, Bibimbap & Sushi 🍜🍲🍣'],
+    ['SKILLS', 'Piano 🎹, travelling ✈️, studying 📚'],
+    ['FUEL', 'Pho 🍜 (especially Rahul\'s secret-recipe Pho)'],
     ['LAUGH SIGNATURE', '"kkk" 😆 (highly contagious)'],
     ['AGREEMENT SIGNAL', '"Okiiii" 👌'],
     ['WEAKNESS', 'Love letters 💌'],
+    ['FOLLOWERS', '1 devoted follower of Ahnthuism 🙏 (Rahul)'],
+    ['NASA NOTE', 'If she is ever sad: global flood alert 🌊'],
     ['THREAT LEVEL', 'CUTENESS: ∞ · Andromeda jealousy: CRITICAL'],
   ];
   const dl = $('#dossier-list');
@@ -208,14 +242,14 @@
       fb: 'Correct!! The cutest laugh in the universe. The aliens are now 300% more jealous. 😆',
     },
     {
-      q: 'Rahul asks, "Teacher, will you check my homework?" What does the teacher say? 👩‍🏫',
-      opts: ['"Okiiii"', '"Okiiiiiiiii"', '"Okiiii... but you made 7 mistakes kkk"'],
+      q: 'Rahul asks, "Pho with my secret recipe tonight?" What does she say? 🍜',
+      opts: ['"Okiiii"', '"Okiiiiiiiii"', '"Okiiii... but extra herbs kkk"'],
       fb: 'Okiiii ✔ Identity confirmed 99%. Only one person in the universe says it like that. 🎀',
     },
     {
-      q: 'How many bowls of pho does it take to win Ahn Thu\'s heart? 🍜',
-      opts: ['1 bowl', '100 bowls', 'Infinite pho + bibimbap + sushi + a love letter'],
-      fb: 'All answers accepted. Rahul is ready to buy all of them. 💸💖',
+      q: 'What is the main objective of Ahnthuism? 🙏',
+      opts: ['Make Ahn Thu smile 😊', 'Make Ahn Thu smile (every day) 😊', 'Make Ahn Thu smile, or NASA issues a flood alert 🌊'],
+      fb: 'Correct! Rahul is a very devoted follower. NASA thanks you for keeping the oceans calm. 🌊🙏',
     },
     {
       q: 'Which anime character has Ahn Thu\'s shy, gentle vibe (and hairstyle)? 🍥',
@@ -257,10 +291,13 @@
   });
   pageEnter['page-quiz'] = () => { qi = 0; renderQuiz(); };
 
-  /* ---------------- Page 7: Step 3 — Plot twist ---------------- */
+  /* ---------------- Page 7: Plot twist ---------------- */
   pageEnter['page-twist'] = async () => {
+    $('#to-letter').classList.add('hidden');
+    $('#transmission-text').textContent = '';
     await sleep(500);
-    await typeText($('#transmission-text'),
+    if (currentPage.id !== 'page-twist') return;
+    const finished = await typeText($('#transmission-text'),
       '>>> MESSAGE FROM THE ANDROMEDA HIGH COUNCIL <<<\n\n' +
       'EARTHLINGS. We have reviewed the dossier.\n' +
       'Conclusion: Ahn Thu really IS the most beautiful girl in the universe.\n' +
@@ -270,9 +307,13 @@
       'There is ONE Earthling whose heart beats only for her...\n' +
       'Analysis complete: RAHUL. 💓\n\n' +
       'CONDITIONS TO CANCEL THE INVASION:\n' +
-      '  ▸ Ahn Thu must become Rahul\'s girlfriend.\n' +
+      '  ▸ Ahn Thu must accept Rahul as her boyfriend.\n' +
       '  ▸ She must say "Okiiii".\n\n' +
+      '>>> URGENT JOINT STATEMENT: 🇺🇳 UNITED NATIONS & 🚀 NASA <<<\n\n' +
+      'The UN and NASA officially request Ahn Thu to accept Rahul as her boyfriend and save planet Earth together.\n' +
+      'Rahul is scientifically proven to be the best teammate for Ahn Thu on Earth. 🧪\n\n' +
       'The fate of planet Earth is in your hands, Ahn Thu. 🌏', 20);
+    if (!finished) return;
     $('#to-letter').classList.remove('hidden');
     if (hasGSAP) gsap.from('#to-letter', { scale: 0, duration: 0.6, ease: 'elastic.out(1, .5)' });
   };
@@ -296,8 +337,8 @@
     'climb mountains, dive into oceans, travel the world,',
     'and write you a love letter on every page of our story.',
     '*',
-    'So here is my final homework, my flawless teacher.',
-    'Please grade it gently. Anh yêu em. 💗',
+    'So here is my one wish, my sweet Goddess of Cuteness:',
+    'let me spend every day making you smile. Anh yêu em. 💗',
   ];
   function makeHenna(el) {
     const petals = [];
@@ -341,15 +382,24 @@
   $('#to-question').addEventListener('click', () => go('page-question'));
 
   /* ---------------- Page 9: The question (dodging NO) ---------------- */
-  const noBtn = $('#no-btn'), yesBtn = $('#yes-btn'), noMsg = $('#no-msg');
+  const noBtn = $('#no-btn'), yesBtn = $('#yes-btn'), noMsg = $('#no-msg'), answerBtns = $('.answer-btns');
   const noTexts = [
-    'Are you sure? 🥺', 'Think again! 😳', 'The aliens are coming!! 🛸', 'Pho, pleaseee 🍜',
-    'Nope, the button refuses kkk', 'Earth is counting on you 🌏', 'Even the cat says yes 😿',
-    'Rahul will cry 😭', 'Error 404: "No" not found', 'Just click YES, okiiii? 💖',
+    'Hehe, missed! 🙈', 'Too slow kkk 😆', 'The UN is watching 🇺🇳', 'NASA says: wrong button 🚀',
+    'Pho, pleaseee 🍜', 'Nope, the button refuses kkk', 'Earth is counting on you 🌏', 'Even the cat says Okiii 😿',
+    'Flood alert incoming!! 🌊', 'Error 404: "No" not found', 'Okiii is right there 👉💖', 'Ahnthuism forbids this button 🙏',
   ];
   let dodges = 0;
+  function resetQuestion() {
+    dodges = 0;
+    answerBtns.appendChild(noBtn);
+    noBtn.classList.remove('runaway');
+    noBtn.style.left = noBtn.style.top = noBtn.style.transform = '';
+    yesBtn.style.transform = '';
+    answerBtns.style.padding = '';
+    yesBtn.classList.remove('shine');
+    noMsg.textContent = '';
+  }
   function dodge(e) {
-    if (dodges >= 12) return;
     if (e) { e.preventDefault(); e.stopPropagation(); }
     dodges++;
     const r = noBtn.getBoundingClientRect();
@@ -366,31 +416,42 @@
       x = pad + Math.random() * (window.innerWidth - w - pad * 2);
       y = pad + Math.random() * (window.innerHeight - h - pad * 2);
       tries++;
-    } while (tries < 30 && (Math.hypot(x - r.left, y - r.top) < 150 || (x < yr.right + 20 && x + w > yr.left - 20 && y < yr.bottom + 20 && y + h > yr.top - 20)));
-    requestAnimationFrame(() => { noBtn.style.left = x + 'px'; noBtn.style.top = y + 'px'; });
+    } while (tries < 40 && (Math.hypot(x - r.left, y - r.top) < Math.min(window.innerWidth, window.innerHeight) * 0.35 || (x < yr.right + 24 && x + w > yr.left - 24 && y < yr.bottom + 24 && y + h > yr.top - 24)));
+    const spin = (Math.random() - 0.5) * 50;
+    requestAnimationFrame(() => {
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.transform = `rotate(${spin}deg) scale(${Math.max(1 - dodges * 0.03, 0.7)})`;
+    });
     noMsg.textContent = noTexts[(dodges - 1) % noTexts.length];
-    const scale = Math.min(1 + dodges * 0.12, 2.2);
+    const maxScale = Math.max(1.2, Math.min(2.6, (window.innerWidth - 40) / yesBtn.offsetWidth));
+    const scale = Math.min(1 + dodges * 0.15, maxScale);
     yesBtn.style.transform = `scale(${scale})`;
-    noBtn.style.transform = `scale(${Math.max(1 - dodges * 0.05, 0.6)})`;
+    answerBtns.style.padding = `${((scale - 1) * yesBtn.offsetHeight) / 2}px 0`;
+    yesBtn.classList.add('shine');
+    if (hasGSAP) gsap.fromTo(yesBtn, { filter: 'brightness(1.6)' }, { filter: 'brightness(1)', duration: 0.6, clearProps: 'filter' });
     Music.beep(300 + Math.random() * 400, 0.06, 'triangle', 0.06);
-    if (dodges === 12) noBtn.textContent = 'Yes 💖';
   }
   noBtn.addEventListener('pointerenter', dodge);
   noBtn.addEventListener('pointerdown', dodge);
   noBtn.addEventListener('touchstart', dodge, { passive: false });
-  noBtn.addEventListener('click', (e) => { if (dodges >= 12) return sayYes(); dodge(e); });
+  noBtn.addEventListener('click', dodge);
   noBtn.addEventListener('focus', () => dodge());
   yesBtn.addEventListener('click', sayYes);
   pageEnter['page-question'] = () => {
-    if (hasGSAP) gsap.from('.answer-btns .cute-btn', { scale: 0, stagger: 0.2, duration: 0.6, ease: 'back.out(2)', delay: 0.3 });
+    resetQuestion();
+    if (hasGSAP) gsap.from('.answer-btns .cute-btn', { scale: 0, stagger: 0.2, duration: 0.6, ease: 'back.out(2)', delay: 0.3, clearProps: 'transform' });
   };
+  pageLeave['page-question'] = resetQuestion;
 
   /* ---------------- Page 10: Celebration ---------------- */
-  let partyTimer = null;
+  let partyTimer = null, musicStarted = false;
   function sayYes() {
-    Music.start();
-    $('#music-toggle').classList.remove('hidden', 'muted');
-    noBtn.classList.add('hidden');
+    if (!musicStarted) {
+      musicStarted = true;
+      Music.start();
+      $('#music-toggle').classList.remove('hidden', 'muted');
+    }
     go('page-yes');
   }
   function fireworks() {
@@ -420,6 +481,12 @@
       gsap.fromTo('.fleet-retreat', { scale: 1, y: 0, opacity: 1 }, { scale: 0.1, y: -400, opacity: 0, duration: 3, delay: 1, ease: 'power2.in' });
       gsap.from('.meme-box.dance', { y: 200, duration: 1, delay: 1.5, ease: 'bounce.out' });
     }
+  };
+  pageLeave['page-yes'] = () => {
+    clearInterval(partyTimer);
+    Particles.stop();
+    $('#particle-canvas').style.opacity = 0;
+    document.body.classList.remove('party');
   };
   $('#page-yes').addEventListener('click', (e) => { if (!e.target.closest('button')) Particles.burst(); });
   $('#replay-btn').addEventListener('click', () => {
