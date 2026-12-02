@@ -653,5 +653,6 @@
   $('#music-toggle').addEventListener('click', () => {
     const on = Music.toggle();
     $('#music-toggle').classList.toggle('muted', !on);
+    if (on && songPlayer.firstChild) pickSong(songList.firstChild, null);
   });
 })();
