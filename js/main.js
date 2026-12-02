@@ -100,6 +100,10 @@
     [160, 'Beauty levels exceeding safety limits!! 🚨'],
     [260, 'Andromeda satellites are detecting this... 🛸'],
     [400, 'Rahul\'s heart can\'t take it anymore 💓💓💓'],
+    [600, 'Pho bowls are levitating 🍜🍜 ...'],
+    [800, 'Sushi is blushing 🍣 ... flowers are blooming everywhere 🌸'],
+    [1000, '"kkk" detected in every galaxy 😆🌌'],
+    [1400, 'CRITICAL CUTENESS!! Hold on tight!!! 💥'],
   ];
   pageEnter['page-loading'] = () => {
     const bar = $('#progress-bar'), num = $('#progress-num'), msg = $('#loading-msg'), wrap = $('.progress-wrap');
@@ -112,7 +116,7 @@
       num.textContent = v + '%';
       bar.style.width = Math.min(v, 100) + '%';
       if (v > 100) {
-        bar.style.width = 100 + (v - 100) * 0.12 + '%';
+        bar.style.width = Math.min(100 + (v - 100) * 0.12, 118) + '%';
         wrap.classList.add('shake');
         num.style.color = v > 250 ? '#e0002f' : '';
         num.style.transform = `scale(${1 + Math.min((v - 100) / 600, 0.6)})`;
@@ -121,21 +125,104 @@
       if (idx !== shownMsg) { shownMsg = idx; msg.textContent = loadingMsgs[idx][1]; if (v > 100) Music.beep(660 + idx * 40, 0.08); }
     };
     const done = async () => {
+      if (hasGSAP) await gsap.to(num, { scale: 2.2, duration: 0.5, ease: 'power2.in' });
       num.textContent = '∞%';
+      num.style.color = '#e0002f';
+      msg.textContent = 'CUTENESS = INFINITY 💥💖';
+      await cutenessBlast();
       $('#overflow-warning').classList.remove('hidden');
       if (hasGSAP) gsap.from('#overflow-warning', { scale: 0, duration: 0.6, ease: 'elastic.out(1, .4)' });
-      await sleep(2200);
-      wrap.classList.remove('shake');
+      await sleep(2600);
       go('page-activities');
     };
     if (hasGSAP) {
       gsap.timeline({ onComplete: done })
         .to(state, { v: 100, duration: 5, ease: 'power1.inOut', onUpdate: update })
-        .to(state, { v: 520, duration: 3.2, ease: 'power3.in', onUpdate: update });
+        .to(state, { v: 520, duration: 3.2, ease: 'power2.in', onUpdate: update })
+        .to(state, { v: 1600, duration: 3.6, ease: 'power3.in', onUpdate: update });
     } else {
-      const id = setInterval(() => { state.v += 4; update(); if (state.v >= 520) { clearInterval(id); done(); } }, 40);
+      const id = setInterval(() => { state.v += 8; update(); if (state.v >= 1600) { clearInterval(id); done(); } }, 40);
     }
   };
+
+  const blastItems = ['🌸', '🌷', '🌺', '🌼', '💐', '🍜', '🍜', '🍣', '🍣', '🍱', '💗', '💖', '💕', '💞', '❤️', '🎀', '✨', '👑', '🥢', 'kkk', 'kkk', 'kkk'];
+  function cutenessBlast() {
+    return new Promise((resolve) => {
+      const layer = document.createElement('div');
+      layer.className = 'blast-layer';
+      document.body.appendChild(layer);
+      const flash = document.createElement('div');
+      flash.className = 'blast-flash';
+      layer.appendChild(flash);
+      const ring = document.createElement('div');
+      ring.className = 'blast-ring';
+      layer.appendChild(ring);
+      $('.progress-wrap').classList.remove('shake');
+      document.body.classList.add('blast-quake');
+      setTimeout(() => document.body.classList.remove('blast-quake'), 900);
+      [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => Music.beep(f, 0.18, 'sine', 0.07), i * 70));
+
+      const W = innerWidth, H = innerHeight;
+      const cx = W / 2, cy = H * 0.45;
+      const parts = [];
+      const make = (delay, power) => {
+        const el = document.createElement('span');
+        const item = blastItems[(Math.random() * blastItems.length) | 0];
+        el.className = 'blast-item' + (item === 'kkk' ? ' kkk' : '');
+        el.textContent = item;
+        const size = item === 'kkk' ? 18 + Math.random() * 16 : 22 + Math.random() * 30;
+        el.style.fontSize = size + 'px';
+        layer.appendChild(el);
+        const a = Math.random() * Math.PI * 2;
+        const sp = power * (0.5 + Math.random() * 0.8);
+        parts.push({ el, x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - power * 0.35, r: Math.random() * 360, vr: (Math.random() - 0.5) * 18, size, born: performance.now() + delay, s: 0 });
+      };
+      const n = Math.min(160, Math.round((W * H) / 7000));
+      for (let i = 0; i < n; i++) make(0, 22);
+      for (let i = 0; i < n * 0.5; i++) make(700, 16);
+      for (let i = 0; i < n * 0.4; i++) make(1400, 12);
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 160, spread: 360, startVelocity: 45, origin: { x: 0.5, y: 0.45 }, colors: ['#ff3b6b', '#ff8fab', '#ffd6e7', '#ffd700', '#c77dff'] });
+        setTimeout(() => confetti({ particleCount: 90, spread: 140, origin: { x: 0.5, y: 0.5 } }), 700);
+      }
+
+      const floor = H - 6;
+      let last = performance.now();
+      const start = last;
+      let finished = false;
+      const tick = (now) => {
+        const dt = Math.min((now - last) / 16.67, 3);
+        last = now;
+        const t = now - start;
+        for (const p of parts) {
+          if (now < p.born) continue;
+          if (p.s < 1) p.s = Math.min(1, p.s + 0.12 * dt);
+          const settle = t > 2600;
+          p.vy += (settle ? 0.32 : 0.22) * dt;
+          const drag = settle ? 0.965 : 0.985;
+          p.vx *= Math.pow(drag, dt); p.vy *= Math.pow(0.995, dt); p.vr *= Math.pow(drag, dt);
+          p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+          const half = p.size / 2;
+          if (p.x < half) { p.x = half; p.vx = Math.abs(p.vx) * 0.6; }
+          if (p.x > W - half) { p.x = W - half; p.vx = -Math.abs(p.vx) * 0.6; }
+          if (p.y > floor - half) {
+            p.y = floor - half;
+            p.vy = Math.abs(p.vy) > 1.5 ? -Math.abs(p.vy) * 0.45 : 0;
+            p.vx *= 0.8; p.vr *= 0.7;
+          }
+          p.el.style.transform = `translate(${p.x - half}px, ${p.y - half}px) rotate(${p.r}deg) scale(${p.s})`;
+        }
+        if (t > 7600 && !finished) {
+          finished = true;
+          layer.classList.add('fade');
+          setTimeout(() => layer.remove(), 1800);
+          resolve();
+        }
+        if (layer.isConnected) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
 
   /* ---------------- Page 3: Activities ---------------- */
   const activities = [
