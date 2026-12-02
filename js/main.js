@@ -630,6 +630,10 @@
       return;
     }
     setMusicBox(false);
+    if (location.protocol === 'file:') {
+      window.open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener');
+      return;
+    }
     songPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Song player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     songPlayer.classList.remove('hidden');
   }
