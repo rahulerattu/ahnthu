@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>For Ahn Thu 💖 (Top Secret)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Reusable SVG art -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="bow" viewBox="0 0 100 60">
+        <path d="M50 30 C35 5, 5 0, 4 20 C3 42, 30 50, 50 30Z" fill="#ff3b6b" />
+        <path d="M50 30 C65 5, 95 0, 96 20 C97 42, 70 50, 50 30Z" fill="#ff3b6b" />
+        <path d="M18 18 C24 14, 34 18, 40 26" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round" />
+        <path d="M82 18 C76 14, 66 18, 60 26" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round" />
+        <circle cx="50" cy="30" r="11" fill="#e8264f" />
+      </symbol>
+      <symbol id="kitty" viewBox="0 0 200 170">
+        <path d="M30 70 L22 12 L78 42 Z" fill="#fff" stroke="#333" stroke-width="5" stroke-linejoin="round" />
+        <path d="M170 70 L178 12 L122 42 Z" fill="#fff" stroke="#333" stroke-width="5" stroke-linejoin="round" />
+        <ellipse cx="100" cy="98" rx="88" ry="66" fill="#fff" stroke="#333" stroke-width="5" />
+        <ellipse cx="68" cy="100" rx="8" ry="11" fill="#333" />
+        <ellipse cx="132" cy="100" rx="8" ry="11" fill="#333" />
+        <ellipse cx="100" cy="116" rx="9" ry="6.5" fill="#ffcc33" stroke="#333" stroke-width="3" />
+        <ellipse cx="52" cy="122" rx="12" ry="7" fill="#ffb3c6" opacity=".8" />
+        <ellipse cx="148" cy="122" rx="12" ry="7" fill="#ffb3c6" opacity=".8" />
+        <g stroke="#333" stroke-width="4" stroke-linecap="round">
+          <line x1="8" y1="98" x2="40" y2="104" /><line x1="6" y1="118" x2="38" y2="116" /><line x1="12" y1="138" x2="40" y2="128" />
+          <line x1="192" y1="98" x2="160" y2="104" /><line x1="194" y1="118" x2="162" y2="116" /><line x1="188" y1="138" x2="160" y2="128" />
+        </g>
+        <use href="#bow" x="118" y="8" width="80" height="48" transform="rotate(18 158 32)" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="bg-layer" aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <button id="music-toggle" class="hidden" aria-label="Toggle music">🎵</button>
+
+  <main id="app">
+    <!-- PAGE 1: Landing -->
+    <section class="page active" id="page-landing">
+      <div class="kitty-corner left"><svg><use href="#kitty" /></svg></div>
+      <div class="kitty-corner right"><svg><use href="#kitty" /></svg></div>
+      <p class="tiny-label">a very important message for</p>
+      <h1 class="title-name">Ahn Thu <span class="sparkle">✨</span></h1>
+      <p class="subtitle">(a.k.a. <b>Pho</b> 🍜, the flawless teacher)</p>
+      <button id="heart-btn" class="heart-btn" aria-label="Click to open my heart">
+        <span class="heart-shape"></span>
+        <span class="heart-lock">🔒</span>
+      </button>
+      <p class="hint bounce">Click to open my heart 💗</p>
+    </section>
+
+    <!-- PAGE 2: Cuteness loading -->
+    <section class="page" id="page-loading">
+      <h2 class="loading-title">Cuteness loading<span class="dots"></span></h2>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"><span class="progress-kitty">🎀</span></div>
+      </div>
+      <div class="progress-num" id="progress-num">0%</div>
+      <p class="loading-msg" id="loading-msg">Initializing heart.exe ...</p>
+      <div class="warning hidden" id="overflow-warning">
+        ⚠️ ERROR: CUTENESS OVERFLOW ⚠️<br />
+        <small>The system cannot handle this much Ahn Thu.</small>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Activities -->
+    <section class="page scroll" id="page-activities">
+      <h2 class="section-title">💞 Heart unlocked! 💞</h2>
+      <p class="section-sub">Inside, Rahul found a very serious plan for <b>Rahul &amp; Ahn Thu</b>.<br />Tap each card to see the details ✨</p>
+      <div class="cards" id="activity-cards"></div>
+      <button class="cute-btn" id="to-crisis">Okiiii, what's next? ➜</button>
+    </section>
+
+    <!-- PAGE 4: Step 1 — Fake crisis -->
+    <section class="page dark scroll" id="page-crisis">
+      <div class="alarm-light"></div>
+      <div class="news-badge">🔴 BREAKING NEWS · STEP 1: THE CRISIS</div>
+      <h2 class="crisis-title glitch" data-text="EARTH IS IN DANGER!">EARTH IS IN DANGER!</h2>
+      <div class="radar">
+        <div class="radar-sweep"></div>
+        <span class="blip" style="--x:70%;--y:30%">🛸</span>
+        <span class="blip" style="--x:25%;--y:62%">🛸</span>
+        <span class="blip" style="--x:58%;--y:76%">🛸</span>
+        <span class="earth">🌏</span>
+      </div>
+      <p class="crisis-text" id="crisis-text"></p>
+      <div class="meme-box angry">
+        <img class="meme-img" src="assets/memes/angry-cat.gif" alt="angry cat meme" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()" />
+        <div class="svg-cat angry-cat">
+          <svg viewBox="0 0 200 170"><use href="#kitty" /></svg>
+          <div class="brows">😠</div>
+          <div class="steam">💢</div>
+        </div>
+        <div class="speech">NEIN! NEIN! NEIN!<br /><small>An Earth girl is cuter than ALL of Andromeda?!</small></div>
+        <div class="meme-caption">Andromeda Supreme Commander, Cat-General Meowtler, upon seeing Ahn Thu's photo</div>
+      </div>
+      <div class="ticker"><div class="ticker-inner">🚨 Alien fleet from ANDROMEDA spotted near Jupiter · Reason for invasion: "extreme jealousy" · Alien girls report that one Earth girl is "unfairly cute" · Suspect wears Hello Kitty dresses · Scientists confused · Rahul suspiciously calm ·&nbsp;</div></div>
+      <button class="cute-btn danger" id="to-dossier">🔍 Investigate the suspect</button>
+    </section>
+
+    <!-- PAGE 5: Step 2 — Dossier -->
+    <section class="page scroll" id="page-dossier">
+      <div class="news-badge paper">📁 STEP 2: THE DRAMATIC DOSSIER</div>
+      <div class="dossier">
+        <div class="clip"></div>
+        <div class="stamp stamp-1">TOP SECRET</div>
+        <div class="stamp stamp-2">FLAWLESS</div>
+        <div class="stamp stamp-3">TOO CUTE</div>
+        <h3 class="dossier-head">INTERGALACTIC THREAT FILE #143</h3>
+        <div class="dossier-body">
+          <div class="photo-slot">
+            <img src="assets/ahnthu.jpg" alt="Ahn Thu" onerror="this.remove()" />
+            <div class="photo-fallback"><svg viewBox="0 0 200 170"><use href="#kitty" /></svg><span>PHOTO TOO BEAUTIFUL<br />TO DISPLAY</span></div>
+          </div>
+          <ul class="dossier-list" id="dossier-list"></ul>
+        </div>
+        <p class="dossier-verdict" id="dossier-verdict">VERDICT: Most beautiful being in the known universe. Andromeda jealousy is <u>scientifically justified</u>.</p>
+      </div>
+      <button class="cute-btn" id="to-quiz">🧠 Verify identity (security quiz)</button>
+    </section>
+
+    <!-- PAGE 6: Quiz -->
+    <section class="page" id="page-quiz">
+      <div class="news-badge">🧪 SECURITY CHECK: Are you really Ahn Thu?</div>
+      <div class="quiz-card">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <h3 id="quiz-q"></h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <p class="quiz-feedback" id="quiz-feedback"></p>
+        <button class="cute-btn small hidden" id="quiz-next">Next ➜</button>
+      </div>
+    </section>
+
+    <!-- PAGE 7: Step 3 — Plot twist -->
+    <section class="page dark scroll" id="page-twist">
+      <div class="news-badge">📡 STEP 3: THE PLOT TWIST</div>
+      <h2 class="section-title light">Incoming transmission from Andromeda…</h2>
+      <div class="transmission">
+        <div class="ufo">🛸</div>
+        <pre id="transmission-text"></pre>
+      </div>
+      <button class="cute-btn hidden" id="to-letter">💌 Rahul has a letter for you</button>
+    </section>
+
+    <!-- PAGE 8: Love letter -->
+    <section class="page scroll" id="page-letter">
+      <div class="envelope-wrap" id="envelope">
+        <div class="envelope">
+          <div class="env-flap"></div>
+          <div class="env-front"></div>
+          <div class="env-seal">💗</div>
+        </div>
+        <p class="hint bounce">Tap the envelope 💌</p>
+      </div>
+      <div class="letter hidden" id="letter">
+        <div class="henna h-tl"></div><div class="henna h-br"></div>
+        <h3>My dearest Pho,</h3>
+        <div class="letter-body" id="letter-body"></div>
+        <p class="signature">— Rahul, your most devoted student 🌸</p>
+        <button class="cute-btn hidden" id="to-question">One last question… ➜</button>
+      </div>
+    </section>
+
+    <!-- PAGE 9: The question -->
+    <section class="page" id="page-question">
+      <div class="kitty-big"><svg viewBox="0 0 200 170"><use href="#kitty" /></svg></div>
+      <h2 class="question-title">Ahn Thu, will you be my girlfriend<br /><span>and save planet Earth? 🌏💖</span></h2>
+      <p class="vn">Em có đồng ý làm bạn gái anh không? 🥺</p>
+      <div class="answer-btns">
+        <button class="cute-btn yes" id="yes-btn">YES! 💖</button>
+        <button class="cute-btn no" id="no-btn">No 🙈</button>
+      </div>
+      <p class="no-msg" id="no-msg"></p>
+    </section>
+
+    <!-- PAGE 10: Celebration -->
+    <section class="page celebrate" id="page-yes">
+      <div class="celebrate-text">
+        <h2 class="okiii">OKIIII!!! 💖</h2>
+        <p class="saved">🌏 EARTH IS SAVED 🌏</p>
+        <p class="couple">Rahul <span class="beat">❤</span> Ahn Thu</p>
+        <p class="small-note">The Andromeda fleet has retreated in defeat. kkk 😆</p>
+      </div>
+      <div class="fleet-retreat" aria-hidden="true">🛸 🛸 🛸</div>
+      <div class="meme-box dance">
+        <img class="meme-img" src="assets/memes/yapapa.gif" alt="dancing cat meme" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()" />
+        <div class="svg-cat dancing-cat"><svg viewBox="0 0 200 170"><use href="#kitty" /></svg></div>
+        <div class="speech small">Yapapa! Yapapa! 🎶</div>
+      </div>
+      <button class="cute-btn small" id="replay-btn">↺ Relive the moment</button>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
