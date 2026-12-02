@@ -154,7 +154,7 @@
     ['👩‍🍳', 'Cook together', 'Your recipes, my clumsy chopping, and a kitchen full of giggles 🥢'],
     ['💃', 'Kitchen slow dance', 'Slow dancing in the kitchen at midnight. No music needed 🎶'],
     ['🎨', 'Painting date', 'You paint a blue whale, I paint a… potato? We frame both anyway 🐋'],
-    ['🎀', 'Matching pajamas', 'Matching Hello Kitty pajamas for movie marathons. Non-negotiable 🍿'],
+    ['🎭', 'Anime cosplay', 'Dressing up as our favourite anime characters. Cutest couple at every convention, believe it! 🍥'],
     ['🏔️', 'Mountain hikes', 'Climbing to the top just to shout "AHN THU IS THE CUTEST!" ⛰️'],
     ['🤿', 'Scuba diving', 'Exploring the ocean together. Even the fish will be jealous of you 🐠'],
     ['🎹', 'Piano & drums', 'You play piano, then drums, and I\'m your loudest number one fan 👏'],
@@ -162,6 +162,7 @@
     ['📸', 'Photo booth', 'A hundred silly photo-booth pictures to stick in your diary 💞'],
     ['🔭', 'Stargazing', 'Looking at the Andromeda galaxy together and waving at the jealous aliens 👽'],
     ['💌', 'Love letters', 'A handwritten love letter for you every week. Pinky promise 🤙'],
+    ['🤝', 'Helping others together', 'Spreading kindness to people who need it, grateful for everything we have 💛'],
     ['😊', 'Daily Ahnthuism', 'Making Ahn Thu smile. Every. Single. Day. 🙏'],
   ];
   const cardsEl = $('#activity-cards');
