@@ -829,7 +829,6 @@
   const setMusicBox = (on) => { if (musicToggle.classList.contains('muted') === on) musicToggle.click(); };
   function playSong([title, artist, id]) {
     currentSong = id;
-    setMusicBox(false);
     $('#mood-song').innerHTML = '';
     $('#mood-song').append(`🎶 ${title} · ${artist}`);
     if (currentMood.songs.length > 1) {
@@ -839,10 +838,14 @@
       nx.addEventListener('click', () => playSong(currentMood.songs.find((s) => s[2] !== currentSong)));
       $('#mood-song').append(' ', nx);
     }
-    if (location.protocol === 'file:') { window.open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener'); return; }
+    songPlayer.classList.remove('hidden');
+    if (location.protocol === 'file:') {
+      songPlayer.innerHTML = `<a class="cute-btn small" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">▶ Play on YouTube ↗</a>`;
+      return;
+    }
+    setMusicBox(false);
     songPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
       <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Open on YouTube ↗</a>`;
-    songPlayer.classList.remove('hidden');
   }
   function applyMood(m, from) {
     currentMood = m;
