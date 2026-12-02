@@ -903,6 +903,6 @@
   musicToggle.addEventListener('click', () => {
     const on = Music.toggle();
     musicToggle.classList.toggle('muted', !on);
-    if (on && songPlayer.firstChild) { songPlayer.innerHTML = ''; songPlayer.classList.add('hidden'); }
+    if (on && songPlayer.querySelector('iframe')) { songPlayer.innerHTML = ''; songPlayer.classList.add('hidden'); }
   });
 })();
