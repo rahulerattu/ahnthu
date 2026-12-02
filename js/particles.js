@@ -2,7 +2,7 @@
 // or into a heart + her name if the photo is missing / can't be read (e.g. opened via file://).
 const Particles = (() => {
   let renderer, scene, camera, points, geo, raf;
-  let starts, targets, current, delays, count = 0, t0 = 0, mouseX = 0, mouseY = 0;
+  let starts, targets, current, delays, count = 0, t0 = 0, mouseX = 0, mouseY = 0, startGen = 0;
   const DURATION = 4.2;
 
   function heartPath(ctx, cx, cy, s) {
@@ -128,6 +128,7 @@ const Particles = (() => {
   async function start(canvas) {
     if (typeof THREE === 'undefined') return;
     stop();
+    const gen = startGen;
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     scene = new THREE.Scene();
@@ -135,6 +136,7 @@ const Particles = (() => {
     resize();
 
     const { pts, cols, additive } = await loadTargets();
+    if (gen !== startGen) return;
     count = pts.length / 3;
     targets = new Float32Array(pts);
     starts = new Float32Array(pts.length);
@@ -155,6 +157,7 @@ const Particles = (() => {
   }
 
   function stop() {
+    startGen++;
     cancelAnimationFrame(raf);
     if (geo) geo.dispose();
     if (renderer) renderer.dispose();
