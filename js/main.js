@@ -311,6 +311,7 @@
     $('#envelope').classList.remove('hidden', 'open');
     $('#letter').classList.add('hidden');
   };
+  $('#envelope').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#envelope').click(); } });
   $('#envelope').addEventListener('click', async () => {
     const env = $('#envelope');
     if (env.classList.contains('open')) return;
