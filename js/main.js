@@ -137,7 +137,11 @@
     card.className = 'card';
     card.innerHTML = `<div class="card-face card-front"><div class="emoji">${emoji}</div><h4>${title}</h4></div>
       <div class="card-face card-back">${desc}</div>`;
-    card.addEventListener('click', () => { card.classList.toggle('flipped'); Music.beep(1200, 0.06, 'sine', 0.05); });
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    const flip = () => { card.classList.toggle('flipped'); Music.beep(1200, 0.06, 'sine', 0.05); };
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
     cardsEl.appendChild(card);
   });
   pageEnter['page-activities'] = () => {
