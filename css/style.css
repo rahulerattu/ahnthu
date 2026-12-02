@@ -239,6 +239,7 @@ body {
 .transmission pre { font-family: 'Special Elite', monospace; color: #9dffcf; white-space: pre-wrap; text-align: left; font-size: 1rem; line-height: 1.6; min-height: 14em; }
 .ufo { font-size: 3rem; animation: hover 2s ease-in-out infinite; }
 @keyframes hover { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+#page-twist .section-title, #to-letter { position: relative; z-index: 2; }
 .oumuamua { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
 .oumuamua-drift { position: absolute; left: 0; top: 0; width: clamp(170px, 30vw, 320px); transform-origin: center; animation: oum-approach 75s cubic-bezier(.25, .1, .35, 1) infinite; }
 .oumuamua-drift::before {
