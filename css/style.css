@@ -130,6 +130,15 @@ body {
 .warning { background: #fff; border: 4px dashed var(--pink-deep); padding: 14px 20px; border-radius: 18px; font-weight: 700; color: var(--pink-deep); font-size: 1.2rem; }
 .shake { animation: shake .25s linear infinite; }
 @keyframes shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-4px, 2px); } 50% { transform: translate(3px, -3px); } 75% { transform: translate(-2px, 3px); } }
+.blast-layer { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; transition: opacity 1.6s ease; }
+.blast-layer.fade { opacity: 0; }
+.blast-item { position: absolute; left: 0; top: 0; line-height: 1; will-change: transform; filter: drop-shadow(0 3px 4px rgba(255, 59, 107, .25)); }
+.blast-item.kkk { font-family: 'Pacifico', cursive; color: var(--pink-deep); text-shadow: 0 0 2px #fff, 0 0 8px #fff; white-space: nowrap; }
+.blast-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, #ffd6e7 35%, rgba(255, 214, 231, 0) 75%); animation: blastFlash 1.1s ease-out forwards; }
+@keyframes blastFlash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+.blast-ring { position: absolute; left: 50%; top: 45%; width: 40px; height: 40px; border-radius: 50%; border: 8px solid var(--pink-deep); transform: translate(-50%, -50%) scale(0); animation: blastRing 1s ease-out forwards; }
+@keyframes blastRing { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(40); opacity: 0; border-width: 1px; } }
+.blast-quake .page.active { animation: shake .12s linear infinite; }
 
 /* Activities */
 .section-title { font-family: 'Pacifico', cursive; font-weight: 400; color: var(--pink-deep); font-size: clamp(2rem, 7vw, 3rem); }
