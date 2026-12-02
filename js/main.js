@@ -465,6 +465,7 @@
     const nb = $('#quiz-next');
     $('#quiz-progress').innerHTML = quiz.map((_, i) => `<span class="${i < qi ? 'done' : ''}"></span>`).join('');
     $('#quiz-q').textContent = item.q;
+    $('#page-quiz').scrollTop = 0;
     $('#quiz-feedback').textContent = '';
     nb.classList.add('hidden');
     nb.classList.remove('locked');
