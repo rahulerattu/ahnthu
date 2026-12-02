@@ -1,9 +1,9 @@
 // 2D particle swarm for the celebration: a galaxy, then a globe, then an artistic
-// stipple portrait of Ahn Thu (js/portrait-data.js) whose colours and pose follow her mood.
+// stipple portrait of Ahn Thu (js/portrait-data.js), drawn as a soft grayscale photo whose pose follows her mood.
 const Swarm = (() => {
   let cvs, ctx, stage, raf = 0, W = 0, H = 0, dpr = 1, N = 0, NP = 0;
   let x, y, vx, vy, k, sz, bucket, gR, gA, gArm, lon, lat, land, pu, pv, pt, pdark, cheek, au, av;
-  let phase = 'galaxy', phaseT = 0, shade = 0, swirl = 0, t0 = 0, timers = [], onPhase = null;
+  let phase = 'galaxy', phaseT = 0, shade = 0, photo = 0, last = 0, oc = null, octx = null, oc2 = null, octx2 = null, swirl = 0, t0 = 0, timers = [], onPhase = null;
   const NB = 24;
   const pal = Array.from({ length: NB }, () => [255, 255, 255]);
   let palTarget = pal.map((c) => c.slice());
@@ -26,6 +26,7 @@ const Swarm = (() => {
     rosy: false, twinkle: 0, pivotTop: false, items: [],
   };
   let mood = { ...defaults };
+  const grayscale = { main: ['#b4b4b4', '#ffffff'], feat: ['#0e0e0e', '#4a4a4a'], blush: ['#c8c8c8', '#f2f2f2'] };
   function setPalette(p) {
     palTarget = [...grad(p.main, 12), ...grad(p.feat, 4), ...grad(p.blush, 4), ...grad(p.acc, 4)];
   }
@@ -88,7 +89,7 @@ const Swarm = (() => {
 
   function setPhase(p) {
     phase = p; phaseT = performance.now() / 1000; swirl = 1;
-    if (p === 'portrait') { setPalette(mood); setupAccessories(); } else setPalette(palettes[p]);
+    if (p === 'portrait') { setPalette({ ...mood, ...grayscale }); setupAccessories(); } else setPalette(palettes[p]);
     if (onPhase) onPhase(p);
   }
 
@@ -97,8 +98,10 @@ const Swarm = (() => {
     const now = performance.now() / 1000, t = now - t0;
     const r = stage.getBoundingClientRect();
     const cx = (r.left + r.width / 2) * dpr, cy = (r.top + r.height / 2) * dpr;
-    for (let b = 0; b < NB; b++) for (let q = 0; q < 3; q++) pal[b][q] += (palTarget[b][q] - pal[b][q]) * 0.04;
-    swirl *= 0.985;
+    const dt = Math.min(0.25, now - (last || now)), ease = 1 - Math.exp(-dt * 2.5), steps = Math.max(1, Math.min(4, Math.round(dt * 60)));
+    last = now;
+    for (let b = 0; b < NB; b++) for (let q = 0; q < 3; q++) pal[b][q] += (palTarget[b][q] - pal[b][q]) * ease;
+    swirl *= Math.pow(0.985, steps);
     let ph = r.height * dpr * 0.96, pw = ph * PORTRAIT.aspect;
     if (pw > r.width * dpr * 0.96) { pw = r.width * dpr * 0.96; ph = pw / PORTRAIT.aspect; }
     const m = mood, TAU = Math.PI * 2;
@@ -137,9 +140,11 @@ const Swarm = (() => {
         if (m.jitter) { tx += (Math.random() - 0.5) * m.jitter * dpr; ty += (Math.random() - 0.5) * m.jitter * dpr; }
         bucket[i] = i >= NP ? pt[i] : m.rosy && cheek[i] ? 16 + Math.floor(pt[i] * 3.99) : pdark[i] ? 12 + Math.floor(pt[i] * 3.99) : Math.floor(pt[i] * 11.99);
       }
-      vx[i] = (vx[i] + (tx - x[i]) * k[i] - (y[i] - cy) * swirl * 0.004) * 0.86;
-      vy[i] = (vy[i] + (ty - y[i]) * k[i] + (x[i] - cx) * swirl * 0.004) * 0.86;
-      x[i] += vx[i]; y[i] += vy[i];
+      for (let st = 0; st < steps; st++) {
+        vx[i] = (vx[i] + (tx - x[i]) * k[i] - (y[i] - cy) * swirl * 0.004) * 0.86;
+        vy[i] = (vy[i] + (ty - y[i]) * k[i] + (x[i] - cx) * swirl * 0.004) * 0.86;
+        x[i] += vx[i]; y[i] += vy[i];
+      }
     }
     ctx.clearRect(0, 0, W, H);
     shade += ((phase === 'galaxy' ? 0.35 : 0.6) - shade) * 0.03;
@@ -147,19 +152,53 @@ const Swarm = (() => {
     bg.addColorStop(0, `rgba(12,4,24,${shade})`); bg.addColorStop(0.6, `rgba(12,4,24,${shade * 0.7})`); bg.addColorStop(1, 'rgba(12,4,24,0)');
     ctx.fillStyle = bg;
     ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
-    ctx.globalCompositeOperation = 'lighter';
-    const tw = m.twinkle && phase === 'portrait';
-    for (let b = 0; b < NB; b++) {
-      const c = pal[b];
-      ctx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
-      ctx.beginPath();
-      for (let i = 0; i < N; i++) {
-        if (bucket[i] !== b) continue;
-        let s = sz[i] * dpr;
-        if (tw && (i % 7 === 0)) s *= 1 + Math.sin(t * 6 + i) * m.twinkle;
-        ctx.rect(x[i] - s / 2, y[i] - s / 2, s, s);
+    const isPortrait = phase === 'portrait';
+    photo = isPortrait ? Math.min(1, Math.max(0, (now - phaseT - 1.5) / 3)) : 0;
+    const tw = m.twinkle && isPortrait, dot = pw * 0.004 * photo;
+    const paint = (g, from, to, f, extra) => {
+      for (let b = 0; b < NB; b++) {
+        const c = pal[b];
+        g.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+        g.beginPath();
+        for (let i = from; i < to; i++) {
+          if (bucket[i] !== b) continue;
+          let s = sz[i] * dpr + extra * sz[i];
+          if (tw && (i % 7 === 0)) s *= 1 + Math.sin(t * 6 + i) * m.twinkle;
+          s = Math.max(1, s * f);
+          g.rect(x[i] * f - s / 2, y[i] * f - s / 2, s, s);
+        }
+        g.fill();
       }
-      ctx.fill();
+    };
+    if (isPortrait) {
+      // The face is drawn as a grayscale "print" on a low-res layer and scaled up, which softens
+      // the dots into continuous tone without costly canvas blur filters.
+      const f = 1 / dpr, ow = Math.ceil(W * f), oh = Math.ceil(H * f);
+      if (!oc) {
+        oc = document.createElement('canvas'); octx = oc.getContext('2d');
+        oc2 = document.createElement('canvas'); octx2 = oc2.getContext('2d');
+      }
+      if (oc.width !== ow || oc.height !== oh) {
+        oc.width = ow; oc.height = oh; oc2.width = Math.ceil(ow / 2); oc2.height = Math.ceil(oh / 2);
+      } else { octx.clearRect(0, 0, ow, oh); octx2.clearRect(0, 0, oc2.width, oc2.height); }
+      if (photo > 0.01) {
+        octx.save();
+        octx.translate((cx + ox) * f, (cy + oy + pivY) * f); octx.rotate(ang); octx.scale(sc * f, sc * f); octx.translate(0, -pivY);
+        octx.fillStyle = '#8f8f8f';
+        for (const [e, a] of [[0.99, 0.5], [0.965, 0.5], [0.94, 0.5], [0.915, 1]]) {
+          octx.globalAlpha = photo * a;
+          octx.fillRect(-pw * e / 2, -ph * e / 2, pw * e, ph * e);
+        }
+        octx.restore();
+      }
+      paint(octx, 0, NP, f, dot);
+      octx2.imageSmoothingQuality = ctx.imageSmoothingQuality = 'high';
+      octx2.drawImage(oc, 0, 0, oc2.width, oc2.height);
+      ctx.drawImage(oc2, 0, 0, W, H);
+      paint(ctx, NP, N, 1, 0);
+    } else {
+      ctx.globalCompositeOperation = 'lighter';
+      paint(ctx, 0, N, 1, 0);
     }
     ctx.globalCompositeOperation = 'source-over';
   }
@@ -191,7 +230,7 @@ const Swarm = (() => {
         sz[i] = 1.2 + Math.random() * 1.1;
       } else sz[i] = 1.4 + Math.random() * 1.6;
     }
-    t0 = performance.now() / 1000;
+    t0 = performance.now() / 1000; photo = 0; last = 0;
     setPhase('galaxy');
     timers.push(setTimeout(() => setPhase('globe'), 6000), setTimeout(() => setPhase('portrait'), 12500));
     frame();
@@ -205,7 +244,7 @@ const Swarm = (() => {
 
   function setMood(params) {
     mood = { ...defaults, ...params };
-    if (phase === 'portrait' && raf) { setPalette(mood); setupAccessories(); swirl = 0.6; }
+    if (phase === 'portrait' && raf) { setPalette({ ...mood, ...grayscale }); setupAccessories(); swirl = 0.6; }
   }
 
   function burst() {

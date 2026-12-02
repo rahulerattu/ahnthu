@@ -249,7 +249,7 @@
     ['✈️', 'Travel the world', 'New cities, new food, new adventures, same favourite person 🌍'],
     ['📸', 'Photo booth', 'A hundred silly photo-booth pictures to stick in your diary 💞'],
     ['🔭', 'Stargazing', 'Looking at the Andromeda galaxy together and waving at the jealous aliens 👽'],
-    ['💌', 'Love letters', 'A handwritten love letter for you every week. Pinky promise 🤙'],
+    ['🍿', 'Cozy movie dates', 'Snuggled under one blanket with popcorn, snacks and a movie. You pick, I pretend I\'m not crying at the sad part 🛋️🎬'],
     ['🤝', 'Helping others together', 'Spreading kindness to people who need it, grateful for everything we have 💛'],
     ['😊', 'Daily Ahnthuism', 'Making Ahn Thu smile. Every. Single. Day. 🙏'],
   ];
@@ -424,6 +424,8 @@
         'Thoughtful 💭',
         'Hardworking 📚',
         'Gentle heart 🕊️',
+        'Classy 🥂',
+        'Elegant 🦢',
         'The most perfect smile 😊',
       ],
       unit: 'reasons',
