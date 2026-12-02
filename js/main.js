@@ -229,20 +229,20 @@
   const activities = [
     ['🌙', 'Moonlight walks', 'Holding hands under the moon. You talk, I listen… and secretly stare at you 🥺'],
     ['🍜', 'Pho night', 'Rahul\'s secret-recipe Pho for his favourite Pho. Extra herbs for you, extra love from me 💗'],
-    ['🚀', 'Travel to Mars', 'Two tickets to Mars. You get the window seat, and Earth waves goodbye 🪐'],
+    ['🚀', 'Travel to Mars', 'Two one-way tickets to Mars! We open the first Pho restaurant on the red planet, and you get crowned Queen of Mars 👑🪐'],
     ['🌸', 'Cherry blossoms', 'A picnic under the cherry blossoms, petals landing in your hair like confetti 🌸'],
     ['⛄', 'Build a snowman', 'Our snowman will wear a tiny Hello Kitty scarf. Obviously ☃️'],
     ['🌌', 'Chase the aurora', 'Watching the northern lights dance… but I\'ll be watching you instead ✨'],
     ['🐧', 'Penguins in Antarctica', 'They waddle, you giggle, I melt. Best trip ever 🧊'],
-    ['🎈', 'Hot air balloon', 'Floating above the clouds at sunrise, closer to the sky, closer to you ☁️'],
+    ['<img class="card-img" src="assets/img/hot-air-balloon.svg" alt="" />', 'Hot air balloon adventure', 'A sunrise hot air balloon ride over mountains, rivers and rice fields, waving at tiny cows below. Wherever the wind takes us: adventure together! 🗺️☁️'],
     ['🌅', 'Sunset beach', 'Toes in the sand, ice cream in hand, and the prettiest view sitting next to me 🍦'],
     ['🌧️', 'Rainy-day cuddles', 'Blankets, hot chocolate and our favourite songs while the rain plays outside ☕'],
     ['🎡', 'Ferris wheel', 'A sweet little moment at the very top of the Ferris wheel 💕'],
-    ['📚', 'Learn together', 'You teach me Vietnamese, I fail adorably, you laugh "kkk" 📖'],
+    ['📚', 'Learn together', 'You teach me Vietnamese, I try to say "Anh yêu em" and accidentally order five coconuts 🥥 You laugh "kkk" anyway 📖'],
     ['👩‍🍳', 'Cook together', 'Your recipes, my clumsy chopping, and a kitchen full of giggles 🥢'],
-    ['💃', 'Kitchen slow dance', 'Slow dancing in the kitchen at midnight. No music needed 🎶'],
+    ['<img class="card-img dance" src="assets/img/couple-dance.svg" alt="" />', 'Dance together', '<img class="card-back-img" src="assets/img/couple-dance.svg" alt="Romantic couple dancing" />Twirls, dips and slow dances under fairy lights, just you and me 💃🕺✨'],
     ['🎨', 'Painting date', 'You paint a blue whale, I paint a… potato? We frame both anyway 🐋'],
-    ['🎭', 'Anime cosplay', 'Dressing up as our favourite anime characters. Cutest couple at every convention, believe it! 🍥'],
+    ['<span class="emoji-combo"><span>🥷</span><span>🦊</span><span>🍥</span></span>', 'Anime cosplay', 'Dressing up as anime characters: I do the Naruto run, you pretend you don\'t know me kkk. Cutest couple at every convention, believe it! 🍥'],
     ['🏔️', 'Mountain hikes', 'Climbing to the top just to shout "AHN THU IS THE CUTEST!" ⛰️'],
     ['🤿', 'Scuba diving', 'Exploring the ocean together. Even the fish will be jealous of you 🐠'],
     ['🎹', 'Piano & drums', 'You play piano, then drums, and I\'m your loudest number one fan 👏'],
@@ -293,11 +293,11 @@
   /* ---------------- Page 4: Fake crisis ---------------- */
   pageEnter['page-crisis'] = async () => {
     for (let i = 0; i < 4; i++) setTimeout(() => Music.beep(i % 2 ? 520 : 780, 0.25, 'sawtooth', 0.04), i * 300);
-    if (hasGSAP) gsap.from('.meme-box.angry', { scale: 0, rotate: -30, duration: 0.8, delay: 0.4, ease: 'back.out(2)' });
+    if (hasGSAP) gsap.from('.meme-box.princess', { scale: 0, rotate: -30, duration: 0.8, delay: 0.4, ease: 'back.out(2)' });
     await typeText($('#crisis-text'),
       'This just in: a massive alien fleet from the ANDROMEDA GALAXY is heading straight for Earth! 🛸\n' +
-      'Their demand? They have detected a girl on Earth who is "illegally cute". ' +
-      'Every alien girl in Andromeda is furious with jealousy and they want to invade NOW. 😱', 22);
+      'The reason? Princess Zyra, the most beautiful alien in Andromeda, looked through her royal telescope and spotted a girl on Earth who is "illegally cute". ' +
+      'The princess is furious with jealousy and has ordered the fleet to invade NOW. 😱', 22);
   };
   $('#to-dossier').addEventListener('click', () => go('page-dossier'));
 
@@ -322,7 +322,7 @@
     ['FOLLOWERS', '1 devoted follower of Ahnthuism 🙏 (Rahul)'],
     ['NASA NOTE', 'If she is ever sad: global flood alert 🌊'],
     ['THREAT LEVEL', 'CUTENESS: ∞'],
-    ['VICTIMS OF JEALOUSY', 'Alien girls of Andromeda 👽, cute babies 👶, kittens 🐱, pandas 🐼, koalas 🐨, bunnies 🐰'],
+    ['VICTIMS OF JEALOUSY', 'Princess Zyra of Andromeda 👸👽, cute babies 👶, kittens 🐱, pandas 🐼, koalas 🐨, bunnies 🐰'],
   ];
   const dl = $('#dossier-list');
   dl.innerHTML = dossier.map(([k, v]) => `<li><b>${k}:</b> ${v}</li>`).join('');
@@ -381,14 +381,53 @@
       fb: 'Correct!! The cutest laugh in the universe. The aliens are now 300% more jealous. 😆',
     },
     {
+      q: 'Security question: who is your most favourite friend? 👯‍♀️',
+      opts: ['Ngoc Nguyen', 'Ho Chi Minh', 'Ngoc Han', 'Kim Jong Un'],
+      answer: 2,
+      wrong: ['Close… but not THE favourite 🤭 Try again!', 'Uncle Ho is a legend, but not your bestie kkk 🇻🇳', '', '🚨 Intruder alert!! Kim Jong Un is NOT the answer. Try again!'],
+      fb: 'Correct! Ngoc Han, official bestie of the Goddess 👯‍♀️ Identity confidence +25%',
+    },
+    {
       q: 'Top secret diary found! 📔 What did the Goddess of Cuteness paint inside?',
       opts: ['A blue whale 🐋', 'Tulips 🌷', 'All of them, and every page is a masterpiece ✨'],
       fb: 'Correct! Art critics in Andromeda are crying. Rahul is requesting a painting for his wall. 🖼️',
     },
     {
+      q: 'Which secret technique is used when a problem is soooo hard? 🧠',
+      opts: ['Google it 🔍', 'Ask ChatGPT 🤖', 'Sleep on it 😴', 'Crying 😭'],
+      answer: 3,
+      wrong: 'Too normal! The Goddess has a much more powerful technique… 🤔',
+      fb: 'Correct!! The legendary crying technique 😭 NASA flood alert raised to yellow 🌊',
+    },
+    {
       q: 'Ahn Thu suddenly can\'t come because of "very urgent reasons". What is it? 🤔',
       opts: ['Ninja excuse #47 🥷', 'Ninja excuse #128 🥷', 'A brand new ninja excuse, never seen before 🥷✨'],
       fb: 'Ninja excuse detected! Rahul accepts it with a smile anyway. 🥷💖',
+    },
+    {
+      q: 'Which foods increase the cuteness of Ahn Thu? 🍽️ (tick each one)',
+      checklist: ['Pho 🍜', 'Bibimbap 🍲', 'Sushi 🍣', 'All of the above 🤤'],
+      allOfAbove: true,
+      unit: 'foods',
+      fb: 'Correct! Cuteness fuel tank: 100% FULL 🍜🍲🍣 Rahul is booking a food tour.',
+    },
+    {
+      q: 'Why does Rahul love Ahn Thu? 💞 (tick every reason)',
+      checklist: [
+        'Simplicity 🌼',
+        'Positive personality ☀️',
+        'Kind and caring 💗',
+        'Disciplined 📏',
+        'Curious 🔍',
+        'Intelligent 🧠',
+        'Humble 🙇‍♀️',
+        'Thoughtful 💭',
+        'Hardworking 📚',
+        'Gentle heart 🕊️',
+        'The most perfect smile 😊',
+      ],
+      unit: 'reasons',
+      fb: 'All true! And that\'s only the beginning of the list 💞',
     },
     {
       q: 'Final check: how can Rahul be a true follower of Ahnthuism? 🙏 (tick every commandment)',
@@ -407,6 +446,7 @@
         'Send good-morning and good-night messages ☀️🌙',
         'Never forget to say "Anh yêu em" 💌',
       ],
+      unit: 'commandments',
       fb: 'Ahnthuism approved ✅ Rahul\'s devotion level: MAXIMUM. IDENTITY 100% VERIFIED! 🙏✨',
     },
   ];
@@ -425,6 +465,7 @@
     const nb = $('#quiz-next');
     $('#quiz-progress').innerHTML = quiz.map((_, i) => `<span class="${i < qi ? 'done' : ''}"></span>`).join('');
     $('#quiz-q').textContent = item.q;
+    $('#page-quiz').scrollTop = 0;
     $('#quiz-feedback').textContent = '';
     nb.classList.add('hidden');
     nb.classList.remove('locked');
@@ -433,32 +474,45 @@
     if (item.checklist) {
       nb.classList.remove('hidden');
       nb.classList.add('locked');
-      nb.textContent = '🔒 Tick every commandment';
-      item.checklist.forEach((text) => {
+      nb.textContent = `🔒 Tick every one of the ${item.unit}`;
+      const last = item.checklist.length - 1;
+      item.checklist.forEach((text, i) => {
         const label = document.createElement('label');
         label.className = 'quiz-opt quiz-check';
         label.innerHTML = '<input type="checkbox" /><span></span>';
         label.lastChild.textContent = text;
         label.firstChild.addEventListener('change', (e) => {
-          label.classList.toggle('picked', e.target.checked);
           const boxes = [...opts.querySelectorAll('input')];
+          if (item.allOfAbove) {
+            if (i === last) boxes.forEach((b) => (b.checked = e.target.checked));
+            else boxes[last].checked = boxes.slice(0, last).every((b) => b.checked);
+            boxes.forEach((b) => b.parentNode.classList.toggle('picked', b.checked));
+          } else label.classList.toggle('picked', e.target.checked);
           const ticked = boxes.filter((b) => b.checked).length;
           if (e.target.checked) Music.beep(700 + ticked * 40, 0.06, 'sine', 0.05);
           if (ticked === boxes.length) quizDone(item);
           else {
             nb.classList.add('locked');
-            nb.textContent = `🔒 ${ticked}/${boxes.length} commandments`;
+            nb.textContent = `🔒 ${ticked}/${boxes.length} ${item.unit}`;
             $('#quiz-feedback').textContent = '';
           }
         });
         opts.appendChild(label);
       });
     } else {
-      item.opts.forEach((o) => {
+      item.opts.forEach((o, i) => {
         const b = document.createElement('button');
         b.className = 'quiz-opt';
         b.textContent = o;
         b.addEventListener('click', () => {
+          if (item.answer !== undefined && i !== item.answer) {
+            b.disabled = true;
+            b.classList.add('wrong');
+            $('#quiz-feedback').textContent = Array.isArray(item.wrong) ? item.wrong[i] : item.wrong;
+            Music.beep(220, 0.18, 'square', 0.05);
+            if (hasGSAP) gsap.fromTo(b, { x: -10 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, .3)' });
+            return;
+          }
           opts.querySelectorAll('button').forEach((x) => (x.disabled = true));
           b.classList.add('picked');
           quizDone(item);
@@ -471,7 +525,7 @@
   $('#quiz-next').addEventListener('click', () => {
     const nb = $('#quiz-next');
     if (nb.classList.contains('locked')) {
-      $('#quiz-feedback').textContent = 'Every commandment is mandatory kkk 🙏';
+      $('#quiz-feedback').textContent = `Every one of the ${quiz[qi].unit} is mandatory kkk 🙏`;
       if (hasGSAP) gsap.fromTo(nb, { x: -8 }, { x: 0, duration: 0.4, ease: 'elastic.out(1, .3)' });
       return;
     }
@@ -491,7 +545,7 @@
       '>>> MESSAGE FROM THE ANDROMEDA HIGH COUNCIL <<<\n\n' +
       'EARTHLINGS. We have reviewed the dossier.\n' +
       'Conclusion: Ahn Thu really IS the most beautiful girl in the universe.\n' +
-      'We cannot compete. 😭\n\n' +
+      'We cannot compete. 😭 Princess Zyra has thrown away her telescope.\n\n' +
       'BUT our galactic law says:\n' +
       '"If the most beautiful girl has her heart taken by one true admirer, jealousy becomes pointless."\n\n' +
       'There is ONE Earthling whose heart beats only for her...\n' +
