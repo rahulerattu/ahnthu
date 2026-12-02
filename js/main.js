@@ -341,6 +341,7 @@
   ];
   let dodges = 0;
   function dodge(e) {
+    if (dodges >= 12) return;
     if (e) { e.preventDefault(); e.stopPropagation(); }
     dodges++;
     const r = noBtn.getBoundingClientRect();
