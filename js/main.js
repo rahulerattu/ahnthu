@@ -31,7 +31,7 @@
   let currentPage = $('#page-landing');
   const pageLeave = {};
   const history = [];
-  const noBackPages = ['page-landing', 'page-loading'];
+  const noBackPages = ['page-landing', 'page-loading', 'page-question', 'page-yes'];
   const backBtn = $('#back-btn');
   let navigating = false;
   async function go(id, { back = false } = {}) {
@@ -90,7 +90,7 @@
   const loadingMsgs = [
     [0, 'Initializing heart.exe ...'],
     [12, 'Downloading Pho recipes 🍜 ...'],
-    [24, 'Calibrating Hinata hairstyle ✨ ...'],
+    [24, 'Calibrating perfect smile 😊 ...'],
     [36, 'Ironing Hello Kitty pajama 🎀 ...'],
     [48, 'Tuning the piano 🎹 ...'],
     [60, 'Scanning for divine cuteness... goddess detected 👑 ...'],
@@ -139,18 +139,30 @@
 
   /* ---------------- Page 3: Activities ---------------- */
   const activities = [
-    ['🌙', 'Romantic walk', 'Slow walks under the moon, holding hands. You talk, I listen and secretly stare at you.'],
-    ['🍜', 'Pho night', 'Rahul cooks Pho with his secret recipe for his Pho. Extra herbs for you, extra love from me.'],
-    ['📚', 'Learn together', 'Library dates. You teach me Vietnamese, I try my best (and fail cutely).'],
-    ['👩‍🍳', 'Cook together', 'Your recipes, my chopping skills, and a kitchen full of laughter (kkk).'],
-    ['🏔️', 'Hiking in the mountains', 'Climbing to the top so I can shout "AHN THU IS THE BEST" from up high.'],
-    ['🤿', 'Scuba diving', 'Exploring the ocean together. The fish will be jealous of you too.'],
-    ['🎬', 'Movie nights', 'Blankets, popcorn, and you pick the movie. I promise not to fall asleep.'],
-    ['🎹', 'Piano evenings', 'You play, I clap like your number one fan. Maybe one duet someday?'],
-    ['✈️', 'Travel the world', 'Passports ready! New cities, new food, the same favourite person.'],
-    ['💌', 'Love letters', 'A handwritten love letter for you, full of poetry. Every week. Promise.'],
-    ['🔭', 'Stargazing', 'Looking at the Andromeda galaxy together and waving at the jealous aliens.'],
-    ['😊', 'Daily Ahnthuism', 'The main objective of Ahnthuism: make Ahn Thu smile. Every single day. 🙏'],
+    ['🌙', 'Moonlight walks', 'Holding hands under the moon. You talk, I listen… and secretly stare at you 🥺'],
+    ['🍜', 'Pho night', 'Rahul\'s secret-recipe Pho for his favourite Pho. Extra herbs for you, extra love from me 💗'],
+    ['🚀', 'Travel to Mars', 'Two tickets to Mars. You get the window seat, and Earth waves goodbye 🪐'],
+    ['🌸', 'Cherry blossoms', 'A picnic under the cherry blossoms, petals landing in your hair like confetti 🌸'],
+    ['⛄', 'Build a snowman', 'Our snowman will wear a tiny Hello Kitty scarf. Obviously ☃️'],
+    ['🌌', 'Chase the aurora', 'Watching the northern lights dance… but I\'ll be watching you instead ✨'],
+    ['🐧', 'Penguins in Antarctica', 'They waddle, you giggle, I melt. Best trip ever 🧊'],
+    ['🎈', 'Hot air balloon', 'Floating above the clouds at sunrise, closer to the sky, closer to you ☁️'],
+    ['🌅', 'Sunset beach', 'Toes in the sand, ice cream in hand, and the prettiest view sitting next to me 🍦'],
+    ['🌧️', 'Rainy-day cuddles', 'Blankets, hot chocolate and our favourite songs while the rain plays outside ☕'],
+    ['🎡', 'Ferris wheel', 'A sweet little moment at the very top of the Ferris wheel 💕'],
+    ['📚', 'Learn together', 'You teach me Vietnamese, I fail adorably, you laugh "kkk" 📖'],
+    ['👩‍🍳', 'Cook together', 'Your recipes, my clumsy chopping, and a kitchen full of giggles 🥢'],
+    ['💃', 'Kitchen slow dance', 'Slow dancing in the kitchen at midnight. No music needed 🎶'],
+    ['🎨', 'Painting date', 'You paint a blue whale, I paint a… potato? We frame both anyway 🐋'],
+    ['🎀', 'Matching pajamas', 'Matching Hello Kitty pajamas for movie marathons. Non-negotiable 🍿'],
+    ['🏔️', 'Mountain hikes', 'Climbing to the top just to shout "AHN THU IS THE CUTEST!" ⛰️'],
+    ['🤿', 'Scuba diving', 'Exploring the ocean together. Even the fish will be jealous of you 🐠'],
+    ['🎹', 'Piano & drums', 'You play piano, then drums, and I\'m your loudest number one fan 👏'],
+    ['✈️', 'Travel the world', 'New cities, new food, new adventures, same favourite person 🌍'],
+    ['📸', 'Photo booth', 'A hundred silly photo-booth pictures to stick in your diary 💞'],
+    ['🔭', 'Stargazing', 'Looking at the Andromeda galaxy together and waving at the jealous aliens 👽'],
+    ['💌', 'Love letters', 'A handwritten love letter for you every week. Pinky promise 🤙'],
+    ['😊', 'Daily Ahnthuism', 'Making Ahn Thu smile. Every. Single. Day. 🙏'],
   ];
   const cardsEl = $('#activity-cards');
   activities.forEach(([emoji, title, desc]) => {
@@ -202,31 +214,69 @@
 
   /* ---------------- Page 5: Dossier ---------------- */
   const dossier = [
-    ['NAME', 'Ahn Thu'],
+    ['NAME', 'Ahn Thu ✅ (identity confirmed)'],
+    ['LOCATION', 'Saigon, Vietnam 📍 (confirmed)'],
     ['CODENAME', '"PHO" 🍜 (assigned by Agent Rahul)'],
     ['TRUE IDENTITY', 'Goddess of Cuteness 👑, hiding on Earth'],
     ['COVER IDENTITY', 'Low-key Vietnamese teacher. Officially rated "Flawless Teacher" ⭐⭐⭐⭐⭐'],
     ['RANK', '#1, top of the class 🏆. Smart, very hardworking'],
     ['STUDIES', 'Literature. Speaks in poetry when no one is watching 📜'],
-    ['APPEARANCE', 'Most beautiful girl in the universe. Hinata-style hair 💜'],
+    ['APPEARANCE', 'Most beautiful girl in the universe. Hair: perfect and cute, Hinata-style 💜'],
     ['LAST SEEN', 'In a Hello Kitty pajama 🎀'],
-    ['PERSONALITY', 'Simple, gentle and shy, just like Hinata 🌸'],
-    ['SKILLS', 'Piano 🎹, travelling ✈️, studying 📚'],
-    ['FUEL', 'Pho 🍜 (especially Rahul\'s secret-recipe Pho)'],
-    ['LAUGH SIGNATURE', '"kkk" 😆 (highly contagious)'],
+    ['PERSONALITY', 'Simple, gentle, shy, kind, sweet, always wearing a perfect smile 😊'],
+    ['SKILLS', 'Piano 🎹, drums 🥁, crying 😭, ninja excuses 🥷, studying 📚'],
+    ['SECRET DIARY', 'Full of cute paintings: a blue whale 🐋, tulips 🌷 and flowers 🌸'],
+    ['FUEL', 'Pho 70% 🍜 · Sushi 10% 🍣 · Bibimbap 10% 🍲 · Unknown 10% ❓'],
+    ['LAUGH SIGNAL', '"kkk" 😆 (highly contagious)'],
     ['AGREEMENT SIGNAL', '"Okiiii" 👌'],
     ['WEAKNESS', 'Love letters 💌'],
     ['FOLLOWERS', '1 devoted follower of Ahnthuism 🙏 (Rahul)'],
     ['NASA NOTE', 'If she is ever sad: global flood alert 🌊'],
-    ['THREAT LEVEL', 'CUTENESS: ∞ · Andromeda jealousy: CRITICAL'],
+    ['THREAT LEVEL', 'CUTENESS: ∞'],
+    ['VICTIMS OF JEALOUSY', 'Alien girls of Andromeda 👽, cute babies 👶, kittens 🐱, pandas 🐼, koalas 🐨, bunnies 🐰'],
   ];
   const dl = $('#dossier-list');
   dl.innerHTML = dossier.map(([k, v]) => `<li><b>${k}:</b> ${v}</li>`).join('');
-  pageEnter['page-dossier'] = () => {
-    if (!hasGSAP) { document.querySelectorAll('.dossier-list li, .dossier-verdict, .stamp').forEach((e) => (e.style.opacity = 1)); return; }
-    const tl = gsap.timeline();
+  const scanSteps = [
+    ['Analysing the person reading this report…', ''],
+    ['📷 Scanning face… cuteness level: OFF THE CHARTS', ''],
+    ['😊 Smile check: perfect ✔', ''],
+    ['😆 Laugh signal "kkk" detected ✔', ''],
+    ['🎀 Hello Kitty pajama detected nearby ✔', ''],
+    ['🛰️ Triangulating location via satellites…', ''],
+    ['✅ IDENTITY CONFIRMED: IT\'S AHN THU!', 'ok'],
+    ['📍 LOCATION CONFIRMED: SAIGON, VIETNAM', 'ok'],
+  ];
+  let dossierRun = 0;
+  pageEnter['page-dossier'] = async () => {
+    const run = ++dossierRun, log = $('#scan-log'), dossierEl = $('.dossier'), toQuiz = $('#to-quiz');
+    const alive = () => run === dossierRun && currentPage.id === 'page-dossier';
+    log.innerHTML = '';
+    $('#scan-box').classList.remove('done');
+    dossierEl.style.visibility = 'hidden';
+    toQuiz.classList.add('hidden');
+    for (const [text, cls] of scanSteps) {
+      await sleep(cls ? 900 : 650);
+      if (!alive()) return;
+      const li = document.createElement('li');
+      li.textContent = text;
+      if (cls) li.className = cls;
+      log.appendChild(li);
+      Music.beep(cls ? 1320 : 700, 0.08, 'sine', 0.06);
+    }
+    $('#scan-box').classList.add('done');
+    await sleep(900);
+    if (!alive()) return;
+    dossierEl.style.visibility = '';
+    if (!hasGSAP) {
+      document.querySelectorAll('.dossier-list li, .dossier-verdict, .stamp').forEach((e) => (e.style.opacity = 1));
+      toQuiz.classList.remove('hidden');
+      return;
+    }
+    gsap.set(['.dossier-list li', '.dossier-verdict', '.stamp'], { opacity: 0 });
+    const tl = gsap.timeline({ onComplete: () => { if (alive()) { toQuiz.classList.remove('hidden'); gsap.from(toQuiz, { scale: 0, duration: 0.6, ease: 'elastic.out(1, .5)' }); } } });
     tl.from('.dossier', { y: 200, rotate: -8, opacity: 0, duration: 0.8, ease: 'power3.out' })
-      .to('.dossier-list li', { opacity: 1, x: 0, duration: 0.3, stagger: 0.18, startAt: { x: -20 } })
+      .to('.dossier-list li', { opacity: 1, x: 0, duration: 0.3, stagger: 0.15, startAt: { x: -20 } })
       .to('.dossier-verdict', { opacity: 1, duration: 0.5 });
     ['.stamp-1', '.stamp-2', '.stamp-3'].forEach((s, i) => {
       tl.fromTo(s, { opacity: 0, scale: 3 }, { opacity: 0.85, scale: 1, duration: 0.25, ease: 'power4.in', onComplete: () => Music.beep(120, 0.15, 'square', 0.08) }, i === 0 ? 1.2 : '+=0.3');
@@ -242,49 +292,100 @@
       fb: 'Correct!! The cutest laugh in the universe. The aliens are now 300% more jealous. 😆',
     },
     {
-      q: 'Rahul asks, "Pho with my secret recipe tonight?" What does she say? 🍜',
-      opts: ['"Okiiii"', '"Okiiiiiiiii"', '"Okiiii... but extra herbs kkk"'],
-      fb: 'Okiiii ✔ Identity confirmed 99%. Only one person in the universe says it like that. 🎀',
+      q: 'Top secret diary found! 📔 What did the Goddess of Cuteness paint inside?',
+      opts: ['A blue whale 🐋', 'Tulips 🌷', 'All of them, and every page is a masterpiece ✨'],
+      fb: 'Correct! Art critics in Andromeda are crying. Rahul is requesting a painting for his wall. 🖼️',
     },
     {
-      q: 'What is the main objective of Ahnthuism? 🙏',
-      opts: ['Make Ahn Thu smile 😊', 'Make Ahn Thu smile (every day) 😊', 'Make Ahn Thu smile, or NASA issues a flood alert 🌊'],
-      fb: 'Correct! Rahul is a very devoted follower. NASA thanks you for keeping the oceans calm. 🌊🙏',
+      q: 'Ahn Thu suddenly can\'t come because of "very urgent reasons". What is it? 🤔',
+      opts: ['Ninja excuse #47 🥷', 'Ninja excuse #128 🥷', 'A brand new ninja excuse, never seen before 🥷✨'],
+      fb: 'Ninja excuse detected! Rahul accepts it with a smile anyway. 🥷💖',
     },
     {
-      q: 'Which anime character has Ahn Thu\'s shy, gentle vibe (and hairstyle)? 🍥',
-      opts: ['Hinata Hyuga 💜', 'Hinata Hyuga (again) 💜', 'Definitely Hinata 💜'],
-      fb: 'Konoha confirms it! Gentle, shy and secretly the strongest. ✨ IDENTITY 100% VERIFIED!',
+      q: 'Final check: how can Rahul be a true follower of Ahnthuism? 🙏 (tick every commandment)',
+      checklist: [
+        'Love Ahn Thu 24x7 💗',
+        'Make Ahn Thu laugh "kkk" every single day 😆',
+        'Be yourself, explore the world and send pictures to Ahn Thu 📸',
+        'Cook Pho with the secret recipe whenever she\'s hungry 🍜',
+        'Always share the last bite of dessert 🍰',
+        'Listen to all her stories, even the very long ones 👂',
+        'Believe every ninja excuse 🥷',
+        'Bring tissues for cute crying moments 🤧',
+        'Protect her smile (and keep NASA\'s flood alerts off) 🌊',
+        'Clap the loudest at every piano and drum performance 🎹🥁',
+        'Admire every painting in her diary 🐋🌷',
+        'Send good-morning and good-night messages ☀️🌙',
+        'Never forget to say "Anh yêu em" 💌',
+      ],
+      fb: 'Ahnthuism approved ✅ Rahul\'s devotion level: MAXIMUM. IDENTITY 100% VERIFIED! 🙏✨',
     },
   ];
   let qi = 0;
+  function quizDone(item) {
+    Music.beep(880, 0.1, 'sine', 0.08); setTimeout(() => Music.beep(1320, 0.15, 'sine', 0.08), 110);
+    $('#quiz-feedback').textContent = item.fb;
+    if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 }, colors: ['#ff8fab', '#ff3b6b'] });
+    const nb = $('#quiz-next');
+    nb.classList.remove('locked');
+    nb.textContent = qi === quiz.length - 1 ? 'Continue the mission ➜' : 'Next ➜';
+    nb.classList.remove('hidden');
+  }
   function renderQuiz() {
     const item = quiz[qi];
+    const nb = $('#quiz-next');
     $('#quiz-progress').innerHTML = quiz.map((_, i) => `<span class="${i < qi ? 'done' : ''}"></span>`).join('');
     $('#quiz-q').textContent = item.q;
     $('#quiz-feedback').textContent = '';
-    $('#quiz-next').classList.add('hidden');
+    nb.classList.add('hidden');
+    nb.classList.remove('locked');
     const opts = $('#quiz-options');
     opts.innerHTML = '';
-    item.opts.forEach((o) => {
-      const b = document.createElement('button');
-      b.className = 'quiz-opt';
-      b.textContent = o;
-      b.addEventListener('click', () => {
-        opts.querySelectorAll('button').forEach((x) => (x.disabled = true));
-        b.classList.add('picked');
-        Music.beep(880, 0.1, 'sine', 0.08); setTimeout(() => Music.beep(1320, 0.15, 'sine', 0.08), 110);
-        $('#quiz-feedback').textContent = item.fb;
-        if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 }, colors: ['#ff8fab', '#ff3b6b'] });
-        const nb = $('#quiz-next');
-        nb.textContent = qi === quiz.length - 1 ? 'Continue the mission ➜' : 'Next ➜';
-        nb.classList.remove('hidden');
+    if (item.checklist) {
+      nb.classList.remove('hidden');
+      nb.classList.add('locked');
+      nb.textContent = '🔒 Tick every commandment';
+      item.checklist.forEach((text) => {
+        const label = document.createElement('label');
+        label.className = 'quiz-opt quiz-check';
+        label.innerHTML = '<input type="checkbox" /><span></span>';
+        label.lastChild.textContent = text;
+        label.firstChild.addEventListener('change', (e) => {
+          label.classList.toggle('picked', e.target.checked);
+          const boxes = [...opts.querySelectorAll('input')];
+          const ticked = boxes.filter((b) => b.checked).length;
+          if (e.target.checked) Music.beep(700 + ticked * 40, 0.06, 'sine', 0.05);
+          if (ticked === boxes.length) quizDone(item);
+          else {
+            nb.classList.add('locked');
+            nb.textContent = `🔒 ${ticked}/${boxes.length} commandments`;
+            $('#quiz-feedback').textContent = '';
+          }
+        });
+        opts.appendChild(label);
       });
-      opts.appendChild(b);
-    });
-    if (hasGSAP) gsap.from('.quiz-opt', { x: -40, opacity: 0, stagger: 0.1, duration: 0.4, ease: 'back.out(2)' });
+    } else {
+      item.opts.forEach((o) => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = o;
+        b.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach((x) => (x.disabled = true));
+          b.classList.add('picked');
+          quizDone(item);
+        });
+        opts.appendChild(b);
+      });
+    }
+    if (hasGSAP) gsap.from('.quiz-opt', { x: -40, opacity: 0, stagger: item.checklist ? 0.05 : 0.1, duration: 0.4, ease: 'back.out(2)' });
   }
   $('#quiz-next').addEventListener('click', () => {
+    const nb = $('#quiz-next');
+    if (nb.classList.contains('locked')) {
+      $('#quiz-feedback').textContent = 'Every commandment is mandatory kkk 🙏';
+      if (hasGSAP) gsap.fromTo(nb, { x: -8 }, { x: 0, duration: 0.4, ease: 'elastic.out(1, .3)' });
+      return;
+    }
     qi++;
     if (qi < quiz.length) renderQuiz();
     else go('page-twist');
@@ -323,8 +424,8 @@
   const letter = [
     'Before you, my days were sentences without verbs:',
     'they existed, but they never really moved.',
-    'Then you walked in with your Hello Kitty dress,',
-    'your shy Hinata smile and a whiteboard marker,',
+    'Then you walked into my life with your perfect smile,',
+    'your Hello Kitty everything and your gentle heart,',
     'and taught me that “đẹp” means beautiful.',
     'But no dictionary on Earth (or in Andromeda)',
     'has a word big enough for you.',
@@ -333,8 +434,23 @@
     'When you laugh “kkk”, the stars forget to twinkle.',
     'When you say “Okiiii”, the whole universe agrees.',
     '*',
+    'You fit into my life like the last piece of a puzzle',
+    'I didn\'t even know was missing.',
+    'You are calm when I am chaos, soft when the world is loud,',
+    'and somehow you make ordinary days feel like festivals.',
+    'Even your ninja excuses are cute. Even your tears are precious.',
+    'Even the blue whale in your diary seems to smile at me.',
+    '*',
+    'Together we are a perfect recipe:',
+    'your kindness and my silly jokes,',
+    'your paintings and my love letters,',
+    'your piano and my loudest applause.',
+    'Scientists have checked the numbers twice:',
+    'we are the best couple in the whole universe. 🧪💞',
+    '*',
     'I want to walk slow roads with you, share every bowl of pho,',
-    'climb mountains, dive into oceans, travel the world,',
+    'watch cherry blossoms fall and auroras dance,',
+    'build snowmen, wave at penguins, and maybe fly to Mars,',
     'and write you a love letter on every page of our story.',
     '*',
     'So here is my one wish, my sweet Goddess of Cuteness:',
@@ -488,10 +604,51 @@
     $('#particle-canvas').style.opacity = 0;
     document.body.classList.remove('party');
   };
-  $('#page-yes').addEventListener('click', (e) => { if (!e.target.closest('button')) Particles.burst(); });
-  $('#replay-btn').addEventListener('click', () => {
-    Particles.burst();
-    fireworks();
+  $('#page-yes').addEventListener('click', (e) => { if (!e.target.closest('button, .song-picker')) Particles.burst(); });
+
+  /* ---------------- Song picker ---------------- */
+  const songs = [
+    ['Marry You', 'Bruno Mars', 'dElRVQFqj-k'],
+    ['Em Đồng Ý (I Do)', 'Đức Phúc ft. 911 & Khắc Hưng', 'IOe0tNoUGv8'],
+    ['Sugar', 'Maroon 5', '09R8_2nJtjg'],
+    ['Perfect', 'Ed Sheeran', '2Vv-BfVoq4g'],
+    ['I\'m Yours', 'Jason Mraz', 'EkHTsc9PU2A'],
+    ['Just the Way You Are', 'Bruno Mars', 'LjhCEhWiKXk'],
+    ['Love Story', 'Taylor Swift', '8xg3vE8Ie_E'],
+    ['Cupid (Twin Ver.)', 'FIFTY FIFTY', '6uvUTu716rU'],
+    ['Ngày Đầu Tiên', 'Đức Phúc', 'rIXhXaQ8tiM'],
+    ['Happy', 'Pharrell Williams', 'ZbZSe6N_BXs'],
+  ];
+  const songList = $('#song-list'), songPlayer = $('#song-player'), musicToggle = $('#music-toggle');
+  const setMusicBox = (on) => { if (musicToggle.classList.contains('muted') === on) musicToggle.click(); };
+  function pickSong(btn, id) {
+    songList.querySelectorAll('.song').forEach((b) => b.classList.toggle('playing', b === btn));
+    if (!id) {
+      songPlayer.innerHTML = '';
+      songPlayer.classList.add('hidden');
+      setMusicBox(true);
+      return;
+    }
+    setMusicBox(false);
+    songPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Song player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    songPlayer.classList.remove('hidden');
+  }
+  [['Our music box', 'Built-in melody 🎵', null], ...songs].forEach(([title, artist, id], i) => {
+    const b = document.createElement('button');
+    b.className = 'song' + (i === 0 ? ' playing' : '');
+    b.innerHTML = '<b></b><small></small>';
+    b.firstChild.textContent = title;
+    b.lastChild.textContent = artist;
+    b.addEventListener('click', () => {
+      pickSong(b, id);
+      songList.classList.add('hidden');
+      $('#songs-toggle').classList.remove('open');
+    });
+    songList.appendChild(b);
+  });
+  $('#songs-toggle').addEventListener('click', () => {
+    songList.classList.toggle('hidden');
+    $('#songs-toggle').classList.toggle('open', !songList.classList.contains('hidden'));
   });
   $('#music-toggle').addEventListener('click', () => {
     const on = Music.toggle();

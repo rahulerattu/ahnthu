@@ -111,6 +111,10 @@
     <!-- PAGE 5: Dossier -->
     <section class="page scroll" id="page-dossier">
       <div class="news-badge paper">📁 CLASSIFIED FILE</div>
+      <div class="scan-box" id="scan-box">
+        <div class="scan-face"><svg viewBox="0 0 200 170"><use href="#kitty" /></svg><div class="scan-line"></div></div>
+        <ul class="scan-log" id="scan-log"></ul>
+      </div>
       <div class="dossier">
         <div class="clip"></div>
         <div class="stamp stamp-1">TOP SECRET</div>
@@ -130,7 +134,7 @@
     </section>
 
     <!-- PAGE 6: Quiz -->
-    <section class="page" id="page-quiz">
+    <section class="page scroll" id="page-quiz">
       <div class="news-badge">🧪 SECURITY CHECK: Are you really Ahn Thu?</div>
       <div class="quiz-card">
         <div class="quiz-progress" id="quiz-progress"></div>
@@ -198,7 +202,11 @@
         <div class="svg-cat dancing-cat"><svg viewBox="0 0 200 170"><use href="#kitty" /></svg></div>
         <div class="speech small">Ahnthuism forever! 🙏💖</div>
       </div>
-      <button class="cute-btn small" id="replay-btn">↺ Relive the moment</button>
+      <div class="song-picker">
+        <div class="song-player hidden" id="song-player"></div>
+        <div class="song-list hidden" id="song-list"></div>
+        <button class="cute-btn small" id="songs-toggle">🎶 Pick our song</button>
+      </div>
     </section>
   </main>
 

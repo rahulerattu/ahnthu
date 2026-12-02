@@ -271,7 +271,7 @@ body {
 .small-note { color: #fff; opacity: .9; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
 .page.celebrate .meme-box { position: absolute; left: 12px; bottom: 12px; transform: scale(.8); transform-origin: bottom left; }
 .page.celebrate .meme-img { max-width: 160px; }
-#replay-btn { margin-top: auto; }
+
 .page.celebrate .speech.small { background: rgba(255, 255, 255, .9); }
 .fleet-retreat { position: absolute; top: 40%; left: 50%; font-size: 2rem; transform: translateX(-50%); z-index: 2; white-space: nowrap; }
 body.party { background: radial-gradient(circle at 50% 45%, #5a1a4a 0%, #1a0820 75%); transition: background 1s; }
@@ -287,5 +287,45 @@ body.party { background: radial-gradient(circle at 50% 45%, #5a1a4a 0%, #1a0820 
   .letter-body { font-size: 1.25rem; }
   .svg-cat { width: 120px; height: 102px; }
   .page.celebrate .meme-box { transform: scale(.6); }
-  #replay-btn { align-self: flex-end; }
+  .song-picker { align-self: flex-end; }
+}
+
+/* Dossier identity scan */
+.scan-box { width: min(720px, 100%); background: #10141f; color: #9dffcf; border: 2px solid #33ff99; border-radius: 16px; padding: 16px; display: flex; gap: 16px; align-items: center; text-align: left; font-family: 'Special Elite', monospace; box-shadow: 0 0 24px rgba(51, 255, 153, .3); flex-shrink: 0; }
+.scan-face { position: relative; width: 90px; height: 90px; flex-shrink: 0; border: 2px dashed #33ff99; border-radius: 12px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
+.scan-face svg { width: 78px; height: 66px; }
+.scan-line { position: absolute; left: 0; right: 0; height: 4px; background: #33ff99; box-shadow: 0 0 12px #33ff99; animation: scan 1.2s ease-in-out infinite alternate; }
+.scan-box.done .scan-line { display: none; }
+.scan-box.done .scan-face { border-style: solid; box-shadow: 0 0 16px #33ff99; }
+@keyframes scan { from { top: 0; } to { top: calc(100% - 4px); } }
+.scan-log { list-style: none; font-size: 1rem; line-height: 1.55; flex: 1; min-height: 6em; }
+.scan-log li.ok { color: #fff; font-weight: 700; font-size: 1.1rem; text-shadow: 0 0 10px #33ff99; }
+
+/* Checklist question */
+.quiz-check { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 14px; font-size: .97rem; }
+.quiz-check input { width: 20px; height: 20px; accent-color: var(--pink-deep); flex-shrink: 0; cursor: pointer; }
+#quiz-next.locked { filter: grayscale(.6); opacity: .85; }
+
+/* Song picker */
+.song-picker { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; }
+.song-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; width: min(640px, 92vw); max-height: 30vh; overflow-y: auto; padding: 12px; background: rgba(255, 255, 255, .95); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.song { font-family: inherit; text-align: left; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--pink-soft); background: var(--cream); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; transition: transform .15s; }
+.song:hover { transform: scale(1.03); border-color: var(--pink); }
+.song b { font-size: .98rem; }
+.song small { font-size: .8rem; color: #7a4a5f; }
+.song.playing { background: linear-gradient(135deg, var(--pink), var(--pink-deep)); border-color: #fff; color: #fff; }
+.song.playing small { color: #ffe0ea; }
+.song.playing b::before { content: '▶ '; }
+.song-player iframe { width: min(300px, 70vw); aspect-ratio: 16 / 9; border: 4px solid #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); display: block; }
+
+/* Celebration readability */
+.saved { font-size: clamp(1.3rem, 4.5vw, 1.8rem); text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
+.couple { font-size: clamp(2.4rem, 8vw, 3.2rem); font-weight: 700; text-shadow: 0 2px 14px rgba(0, 0, 0, .6), 0 0 18px var(--pink-deep); }
+.small-note { font-size: 1.05rem; font-weight: 600; opacity: 1; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
+.card-back { text-shadow: 0 1px 3px rgba(90, 20, 60, .45); }
+@media (max-width: 600px) {
+  .scan-box { flex-direction: column; text-align: center; }
+  .scan-log { font-size: .9rem; }
+  .song-list { grid-template-columns: 1fr 1fr; }
+  .page.scroll { padding-top: 64px; }
 }
