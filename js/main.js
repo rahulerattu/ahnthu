@@ -581,7 +581,7 @@
     'I didn\'t even know was missing.',
     'You are calm when I am chaos, soft when the world is loud,',
     'and somehow you make ordinary days feel like festivals.',
-    'Even your ninja excuses are cute. Even your tears are precious.',
+    'Even your ninja excuses are cute. Even your sleepy yawns are adorable.',
     'Even the blue whale in your diary seems to smile at me.',
     '*',
     'Together we are a perfect recipe:',
@@ -728,11 +728,43 @@
     clearInterval(partyTimer);
     partyTimer = setInterval(() => confetti({ particleCount: 60, spread: 100, startVelocity: 35, origin: { x: Math.random(), y: Math.random() * 0.4 + 0.1 }, colors, shapes }), 2500);
   }
+  const defaultSky = 'radial-gradient(ellipse at 50% 110%, #ff8fab 0%, #b0447e 25%, #4a1a5e 60%, #160926 100%)';
+  const moodSky = $('#mood-sky');
+  function paintSky(bg, fromEl) {
+    const layer = document.createElement('div');
+    layer.style.background = bg;
+    moodSky.appendChild(layer);
+    const r = fromEl ? fromEl.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+    const at = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+    const done = () => { while (moodSky.children.length > 1) moodSky.firstChild.remove(); };
+    if (hasGSAP && fromEl) gsap.fromTo(layer, { clipPath: `circle(0% at ${at})` }, { clipPath: `circle(150% at ${at})`, duration: 1.4, ease: 'power2.inOut', onComplete: done });
+    else done();
+  }
+  const phaseCaptions = {
+    galaxy: '✨ First, the universe made a galaxy…',
+    globe: '🌏 …then a whole world (look, Vietnam is glowing 💖)…',
+    portrait: '…but the most beautiful thing in it is Ahn Thu 💖',
+  };
   pageEnter['page-yes'] = () => {
     document.body.classList.add('party');
-    const canvas = $('#particle-canvas');
-    canvas.style.opacity = 1;
-    Particles.start(canvas);
+    paintSky(defaultSky);
+    Garden.start($('#garden'));
+    const cap = $('#swarm-caption');
+    setTimeout(() => {
+      if (currentPage.id !== 'page-yes') return;
+      Swarm.setMood(currentMood ? currentMood.swarm : {});
+      Swarm.start($('#swarm-canvas'), $('#swarm-stage'), {
+        onPhase: (p) => {
+          cap.textContent = phaseCaptions[p];
+          if (hasGSAP) gsap.fromTo(cap, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8 });
+          if (p === 'portrait') setTimeout(() => {
+            if (currentPage.id !== 'page-yes') return;
+            $('#mood-radar').classList.add('ready');
+            if (hasGSAP) gsap.from('#radar-btn', { scale: 0, duration: 0.7, ease: 'elastic.out(1, .5)' });
+          }, 2500);
+        },
+      });
+    }, 1800);
     fireworks();
     if (hasGSAP) {
       gsap.from('.okiii', { scale: 0, rotate: -20, duration: 1, ease: 'elastic.out(1, .4)' });
@@ -743,63 +775,134 @@
   };
   pageLeave['page-yes'] = () => {
     clearInterval(partyTimer);
-    Particles.stop();
-    $('#particle-canvas').style.opacity = 0;
+    Swarm.stop();
+    Garden.stop();
     document.body.classList.remove('party');
   };
-  $('#page-yes').addEventListener('click', (e) => { if (!e.target.closest('button, .song-picker')) Particles.burst(); });
+  $('#page-yes').addEventListener('click', (e) => { if (!e.target.closest('button, .mood-radar')) Swarm.burst(); });
 
-  /* ---------------- Song picker ---------------- */
-  const songs = [
-    ['Marry You', 'Bruno Mars', 'dElRVQFqj-k'],
-    ['Em Đồng Ý (I Do)', 'Đức Phúc ft. 911 & Khắc Hưng', 'IOe0tNoUGv8'],
-    ['Sugar', 'Maroon 5', '09R8_2nJtjg'],
-    ['Perfect', 'Ed Sheeran', '2Vv-BfVoq4g'],
-    ['I\'m Yours', 'Jason Mraz', 'EkHTsc9PU2A'],
-    ['Just the Way You Are', 'Bruno Mars', 'LjhCEhWiKXk'],
-    ['Love Story', 'Taylor Swift', '8xg3vE8Ie_E'],
-    ['Cupid (Twin Ver.)', 'FIFTY FIFTY', '6uvUTu716rU'],
-    ['Ngày Đầu Tiên', 'Đức Phúc', 'rIXhXaQ8tiM'],
-    ['Happy', 'Pharrell Williams', 'ZbZSe6N_BXs'],
+  /* ---------------- Mood radar: 9 moods, 10 songs ---------------- */
+  const moods = [
+    { id: 'peaceful', emoji: '🎹', name: 'Peaceful Piano Heart', desc: 'Calm, soft and dreamy, like her fingers on piano keys.',
+      songs: [['River Flows in You', 'Yiruma', '7maJOI3QMu0'], ['Turning Season (cover)', 'Kawai Yuto', '4Pm6UpwN1FQ']],
+      sky: 'radial-gradient(ellipse at 50% 110%, #c4b5fd 0%, #6d5bd0 30%, #2a2266 65%, #0f0c2e 100%)', petal: '#c4b5fd', wings: ['#e9d5ff', '#a5b4fc'], floaters: ['🎵', '🎶', '🎹', '🌙', '✨'],
+      swarm: { main: ['#3b2a7a', '#a99cff', '#f4f0ff'], feat: ['#7c6cff', '#d6ccff'], acc: ['#cfc6ff', '#ffffff'], sway: 3, swayHz: 0.12, smile: 0.3, twinkle: 0.4, items: [{ g: '🎶', u: 0.95, v: 0.1, s: 0.32 }] } },
+    { id: 'blooming', emoji: '🌸', name: 'Blooming Flower', desc: 'Gentle and sunny, a little flower painted in morning light.',
+      songs: [['Một Nhành Hoa', 'Xanh · GRIN MUSIC', 'NESo6eYnFOM']],
+      sky: 'radial-gradient(ellipse at 50% 110%, #ffd6a5 0%, #ff8fab 30%, #a3416f 65%, #3a1430 100%)', petal: '#ffb3c6', wings: ['#fff3b0', '#ffb3c6'], floaters: ['🌸', '🌼', '🌷', '☀️', '🦋'],
+      swarm: { main: ['#7a2c4a', '#ffa6c1', '#fff6d6'], feat: ['#ff6f91', '#ffd1dc'], acc: ['#ff8fb1', '#fff3b0'], smile: 0.6, rosy: true, sway: 2.5, swayHz: 0.2, items: [{ g: '🌸', u: 0.8, v: 0.06, s: 0.38 }] } },
+    { id: 'kdrama', emoji: '💞', name: 'K-drama Romance', desc: 'Heart fluttering like the last episode of a love story.',
+      songs: [['I Believe (My Sassy Girl OST)', 'Shin Seung-hun', 'TG4LGkRjoeQ']],
+      sky: 'radial-gradient(ellipse at 50% 110%, #ff6b8b 0%, #c2185b 30%, #5c0a35 65%, #1e0412 100%)', petal: '#ff4d6d', wings: ['#ff4d6d', '#ffc2d1'], floaters: ['💕', '💞', '💌', '🌹', '💗'],
+      swarm: { main: ['#7a0f3a', '#ff5c8a', '#ffe3ec'], feat: ['#ff1f5a', '#ff9fb8'], blush: ['#ff2e63', '#ff9fb8'], acc: ['#ff3b6b', '#ffd1dc'], rosy: true, tilt: -6, pulse: 0.05, pulseHz: 1.1, smile: 0.5, items: [{ g: '💕', u: 0.9, v: 0.08, s: 0.34 }] } },
+    { id: 'empress', emoji: '👑', name: 'Warrior Empress', desc: 'Brave and unstoppable, ruler of the steppes and of Rahul\'s heart.',
+      songs: [['Chinggis Khaanii Magtaal', 'Batzorig Vaanchig', 'p_5yt5IX38I']],
+      sky: 'radial-gradient(ellipse at 50% 110%, #ffb347 0%, #d1495b 30%, #5a1a1a 65%, #1a0808 100%)', petal: '#ffb347', wings: ['#ffcc33', '#e85d04'], floaters: ['🏹', '🐎', '🦅', '⚔️', '👑'],
+      swarm: { main: ['#5a1a0a', '#ff9f43', '#fff1c1'], feat: ['#d1495b', '#ffb38a'], acc: ['#ffcc33', '#fff5cc'], sway: 0.6, pulse: 0.03, pulseHz: 0.8, items: [{ g: '👑', u: 0.45, v: -0.04, s: 0.5 }] } },
+    { id: 'cosmic', emoji: '🌌', name: 'Cosmic Dreamer', desc: 'Lost in the stars, travelling through wormholes and time.',
+      songs: [['Interstellar Theme', 'Imperial Orchestra', '_bLZsfR8pdY']],
+      sky: 'radial-gradient(ellipse at 50% 30%, #1e3a8a 0%, #0b1440 45%, #020617 100%)', petal: '#7dd3fc', wings: ['#7dd3fc', '#c4b5fd'], floaters: ['⭐', '🪐', '🚀', '✨', '🌠'],
+      swarm: { main: ['#0b2a6b', '#4fb3ff', '#e6f7ff'], feat: ['#6f5bff', '#bfa8ff'], acc: ['#fef08a', '#ffffff'], sway: 1.5, swayHz: 0.08, twinkle: 0.9, items: [{ g: '🪐', u: 0.95, v: 0.1, s: 0.38 }] } },
+    { id: 'fiesta', emoji: '💃', name: 'Fiesta Dance', desc: 'Hips swaying, cannot sit still. ¡Vamos a bailar!',
+      songs: [['Tutu (cover)', 'Alma Zarza', '-5FLbHqHmw4']],
+      sky: 'radial-gradient(ellipse at 50% 110%, #ffd166 0%, #ef476f 30%, #6a1b6e 65%, #200a26 100%)', petal: '#ff7b54', wings: ['#06d6a0', '#ffd166'], floaters: ['💃', '🎉', '🌶️', '🎶', '🪇'],
+      swarm: { main: ['#6a1b3a', '#ff7b54', '#fff0d1'], feat: ['#06d6a0', '#a7f3d0'], acc: ['#ffd166', '#ff7b54'], shimmy: 0.06, shimmyHz: 0.9, sway: 5, swayHz: 0.9, smile: 0.8, items: [{ g: '🌺', u: 0.82, v: 0.05, s: 0.38 }] } },
+    { id: 'silly', emoji: '🤪', name: 'Silly kkk Mode', desc: 'Giggles at 200%. Everything is funny. kkk kkk kkk',
+      songs: [['แค่โสด (Kae Sod)', 'SOLOIST feat. Rap Isan', 'dNA1XVyYbLk']],
+      sky: 'radial-gradient(ellipse at 50% 110%, #a3e635 0%, #d946ef 35%, #4c1d95 70%, #12052e 100%)', petal: '#a3e635', wings: ['#a3e635', '#f0abfc'], floaters: ['🤪', '😆', '🕺', '🍌', '😜'],
+      swarm: { main: ['#4c1d95', '#e879f9', '#f7fee7'], feat: ['#84cc16', '#d9f99d'], acc: ['#a3e635', '#f0abfc'], tilt: 4, sway: 10, swayHz: 0.7, bounce: 0.03, bounceHz: 2, jitter: 2.5, smile: 1, items: [{ g: 'kkk', u: 0.5, v: -0.05, s: 0.6 }] } },
+    { id: 'diva', emoji: '✨', name: 'Chandelier Diva', desc: 'Fearless and dramatic, swinging from the chandelier!',
+      songs: [['Chandelier', 'Sia', '2vjPBrBU-TM']],
+      sky: 'radial-gradient(ellipse at 50% 20%, #94a3b8 0%, #334155 35%, #0f172a 70%, #020617 100%)', petal: '#e2e8f0', wings: ['#e0f2fe', '#cbd5e1'], floaters: ['💎', '✨', '🕯️', '🎭', '⭐'],
+      swarm: { main: ['#1e293b', '#a5c8e8', '#ffffff'], feat: ['#7dd3fc', '#e0f2fe'], acc: ['#ffffff', '#bae6fd'], pivotTop: true, sway: 7, swayHz: 0.35, twinkle: 0.7, items: [{ g: '💎', u: 0.5, v: -0.06, s: 0.34 }] } },
+    { id: 'yodel', emoji: '🏔️', name: 'Yodel Giggles', desc: 'Yodel-ay-ee-hoo! Happy echoes bouncing off the mountains.',
+      songs: [['That\'s Real Yodel', 'Sofia Shkidchenko', '49uYID_s7nY']],
+      sky: 'radial-gradient(ellipse at 50% 110%, #86efac 0%, #22a06b 30%, #1e4f6b 65%, #0b1e33 100%)', petal: '#fde68a', wings: ['#fde68a', '#86efac'], floaters: ['🐐', '🏔️', '🧀', '🎶', '🐄'],
+      swarm: { main: ['#14532d', '#86efac', '#f0fdf4'], feat: ['#38bdf8', '#bae6fd'], acc: ['#ffffff', '#fde68a'], bounce: 0.05, bounceHz: 1.6, sway: 3, swayHz: 0.8, smile: 0.7, items: [{ g: '🐐', u: 0.95, v: 0.12, s: 0.34 }] } },
   ];
-  const songList = $('#song-list'), songPlayer = $('#song-player'), musicToggle = $('#music-toggle');
+  const radarStatus = [
+    'Scanning smile curvature… 😊', 'Measuring kkk frequency… 😆', 'Checking pho levels… 🍜', 'Reading the eyebrow-ometer… 🤨',
+    'Listening to her heartbeat… 💓', 'Asking the butterflies… 🦋', 'Consulting NASA mood satellites… 🛰️',
+  ];
+  let currentMood = null, currentSong = null, scanning = false;
+  const songPlayer = $('#song-player'), musicToggle = $('#music-toggle'), chips = $('#mood-chips');
   const setMusicBox = (on) => { if (musicToggle.classList.contains('muted') === on) musicToggle.click(); };
-  function pickSong(btn, id) {
-    songList.querySelectorAll('.song').forEach((b) => b.classList.toggle('playing', b === btn));
-    if (!id) {
-      songPlayer.innerHTML = '';
-      songPlayer.classList.add('hidden');
-      setMusicBox(true);
+  function playSong([title, artist, id]) {
+    currentSong = id;
+    $('#mood-song').innerHTML = '';
+    $('#mood-song').append(`🎶 ${title} · ${artist}`);
+    if (currentMood.songs.length > 1) {
+      const nx = document.createElement('button');
+      nx.className = 'mini-btn';
+      nx.textContent = '⏭ other song';
+      nx.addEventListener('click', () => playSong(currentMood.songs.find((s) => s[2] !== currentSong)));
+      $('#mood-song').append(' ', nx);
+    }
+    songPlayer.classList.remove('hidden');
+    if (location.protocol === 'file:') {
+      songPlayer.innerHTML = `<a class="cute-btn small" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">▶ Play on YouTube ↗</a>`;
       return;
     }
     setMusicBox(false);
-    if (location.protocol === 'file:') {
-      window.open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener');
-      return;
-    }
-    songPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Song player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    songPlayer.classList.remove('hidden');
+    songPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Open on YouTube ↗</a>`;
   }
-  [['Our music box', 'Built-in melody 🎵', null], ...songs].forEach(([title, artist, id], i) => {
+  function applyMood(m, from) {
+    currentMood = m;
+    $('#mood-name').textContent = `${m.emoji} ${m.name}`;
+    $('#mood-desc').textContent = m.desc;
+    $('#radar-status').textContent = '📡 Mood detected!';
+    chips.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === m.id));
+    document.body.style.setProperty('--mood-petal', m.petal);
+    document.body.style.setProperty('--wing-a', m.wings[0]);
+    document.body.style.setProperty('--wing-b', m.wings[1]);
+    $('#page-yes').dataset.mood = m.id;
+    paintSky(m.sky, from);
+    floaterSets.mood = m.floaters;
+    floaterMode = 'mood';
+    Swarm.setMood(m.swarm);
+    Garden.sprinkle(8);
+    if (typeof confetti === 'function' && confetti.shapeFromText) {
+      const shapes = m.floaters.slice(0, 3).map((text) => confetti.shapeFromText({ text, scalar: 2 }));
+      confetti({ particleCount: 40, spread: 160, origin: { y: 0.55 }, shapes, scalar: 2, startVelocity: 35 });
+    }
+    playSong(m.songs[(Math.random() * m.songs.length) | 0]);
+  }
+  moods.forEach((m) => {
     const b = document.createElement('button');
-    b.className = 'song' + (i === 0 ? ' playing' : '');
-    b.innerHTML = '<b></b><small></small>';
-    b.firstChild.textContent = title;
-    b.lastChild.textContent = artist;
-    b.addEventListener('click', () => {
-      pickSong(b, id);
-      songList.classList.add('hidden');
-      $('#songs-toggle').classList.remove('open');
-    });
-    songList.appendChild(b);
+    b.className = 'mood-chip';
+    b.dataset.id = m.id;
+    b.textContent = `${m.emoji} ${m.name}`;
+    b.addEventListener('click', () => { if (!scanning) applyMood(m, b); });
+    chips.appendChild(b);
   });
-  $('#songs-toggle').addEventListener('click', () => {
-    songList.classList.toggle('hidden');
-    $('#songs-toggle').classList.toggle('open', !songList.classList.contains('hidden'));
+  $('#radar-btn').addEventListener('click', async () => {
+    if (scanning) return;
+    scanning = true;
+    const panel = $('#radar-panel'), btn = $('#radar-btn');
+    panel.classList.remove('hidden');
+    panel.classList.add('scanning');
+    $('#mood-name').textContent = ''; $('#mood-desc').textContent = '';
+    btn.disabled = true;
+    const order = [...radarStatus].sort(() => Math.random() - 0.5).slice(0, 4);
+    for (const line of order) {
+      $('#radar-status').textContent = line;
+      Music.beep(880, 0.06, 'sine', 0.05);
+      await sleep(650);
+    }
+    const options = moods.filter((m) => m !== currentMood);
+    const m = options[(Math.random() * options.length) | 0];
+    panel.classList.remove('scanning');
+    Music.beep(1320, 0.15, 'sine', 0.07);
+    applyMood(m, $('.mini-radar'));
+    chips.classList.remove('hidden');
+    btn.disabled = false;
+    btn.textContent = '📡 Scan her mood again';
+    scanning = false;
   });
-  $('#music-toggle').addEventListener('click', () => {
+  musicToggle.addEventListener('click', () => {
     const on = Music.toggle();
-    $('#music-toggle').classList.toggle('muted', !on);
-    if (on && songPlayer.firstChild) pickSong(songList.firstChild, null);
+    musicToggle.classList.toggle('muted', !on);
+    if (on && songPlayer.querySelector('iframe')) { songPlayer.innerHTML = ''; songPlayer.classList.add('hidden'); }
   });
 })();

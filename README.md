@@ -2,7 +2,7 @@
 
 A cute, interactive, multi-page proposal website from Rahul to Ahn Thu (a.k.a. **Pho** 🍜).
 
-Built with plain HTML, CSS and JavaScript plus [GSAP](https://gsap.com/) (animations), [three.js](https://threejs.org/) (3D particle swarm) and [canvas-confetti](https://github.com/catdad/canvas-confetti), all loaded from CDNs. There is no build step.
+Built with plain HTML, CSS and JavaScript plus [GSAP](https://gsap.com/) (animations), [canvas-confetti](https://github.com/catdad/canvas-confetti), all loaded from CDNs. There is no build step.
 
 ## Storyline
 
@@ -15,13 +15,13 @@ Built with plain HTML, CSS and JavaScript plus [GSAP](https://gsap.com/) (animat
 7. **The plot twist**: Andromeda, the UN and NASA all request Ahn Thu to accept Rahul as her boyfriend and save Earth together.
 8. **Love letter**: an envelope opens to a poetic letter with mandala decorations.
 9. **The question** (no Back button): the No button dodges all over the screen, and every miss makes Okiii bigger and shinier.
-10. **Celebration**: music, confetti, a dancing cat, and a 3D particle swarm that converges into her photo, plus a song picker with 10 YouTube songs. No Back button here.
+10. **Celebration** (after she clicks Okiii): plants, flowers and butterflies grow over the page, and a particle swarm forms a galaxy, then a globe, then an artistic dotted portrait of her. The **mood radar** "scans" her and picks one of 9 moods, each tied to her songs (10 YouTube songs in total); the page colours, floating emojis and her particle portrait change with the mood, and she can also pick a mood herself. No Back button here.
 
 A ← Back button (top left) returns to the previous page, except on the final question and celebration.
 
 ## Run it
 
-Open `index.html` in a browser. For the best result (photo-shaped particles), serve the folder over HTTP:
+Open `index.html` in a browser. For the best result (YouTube songs play inline), serve the folder over HTTP:
 
 ```bash
 python3 -m http.server 8080
@@ -36,7 +36,7 @@ Everything works without these files. Add any of them to make it more personal:
 
 | File | Used for |
 | --- | --- |
-| `assets/ahnthu.jpg` | Her photo: shown in the dossier, and the 3D particles form it inside a heart (needs HTTP serving, e.g. GitHub Pages). Without it, the particles form a heart and her name. |
+| `assets/ahnthu.jpg` | Her photo, shown in the dossier. (The celebration portrait comes from `js/portrait-data.js`, a dot map made from her photo.) |
 | `assets/music.mp3` | Background song after she clicks YES. Without it, a built-in music-box melody plays. |
 | `assets/memes/angry-cat.gif` | Angry cat meme for the crisis page. Without it, an animated angry kitty is shown. |
 | `assets/memes/dancing-cat.gif` | Dancing cat meme for the celebration. Without it, an animated dancing kitty is shown. |
