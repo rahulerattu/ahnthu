@@ -139,7 +139,15 @@
       <div class="card-face card-back">${desc}</div>`;
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
-    const flip = () => { card.classList.toggle('flipped'); Music.beep(1200, 0.06, 'sine', 0.05); };
+    const [front, back] = card.children;
+    const sync = () => {
+      const flipped = card.classList.contains('flipped');
+      card.setAttribute('aria-pressed', flipped);
+      front.setAttribute('aria-hidden', flipped);
+      back.setAttribute('aria-hidden', !flipped);
+    };
+    sync();
+    const flip = () => { card.classList.toggle('flipped'); sync(); Music.beep(1200, 0.06, 'sine', 0.05); };
     card.addEventListener('click', flip);
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
     cardsEl.appendChild(card);
