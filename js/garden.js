@@ -64,6 +64,8 @@ const Garden = (() => {
       el.style.setProperty('--r', rnd(-40, 40) + 'deg');
       layer.appendChild(el);
     }
+    const pops = layer.querySelectorAll('.g-pop');
+    for (let i = 0; i < pops.length - 50; i++) pops[i].remove();
   }
 
   const butterflySVG = `<svg viewBox="0 0 60 50">
