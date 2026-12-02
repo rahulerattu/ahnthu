@@ -116,7 +116,8 @@
       num.textContent = v + '%';
       bar.style.width = Math.min(v, 100) + '%';
       if (v > 100) {
-        bar.style.width = Math.min(100 + (v - 100) * 0.12, 118) + '%';
+        const room = Math.max(0, (innerWidth - wrap.getBoundingClientRect().right - 24) / wrap.offsetWidth * 100);
+        bar.style.width = Math.min(100 + (v - 100) * 0.12, 100 + Math.min(18, room)) + '%';
         wrap.classList.add('shake');
         num.style.color = v > 250 ? '#e0002f' : '';
         num.style.transform = `scale(${1 + Math.min((v - 100) / 600, 0.6)})`;
