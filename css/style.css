@@ -152,6 +152,13 @@ body {
 .card-front .emoji { font-size: 3.2rem; margin-bottom: 8px; transition: transform .3s; }
 .card:hover .card-front .emoji { transform: scale(1.2) rotate(-8deg); }
 .card-front h4 { font-size: 1.02rem; }
+.card-img { height: 3.8rem; margin-bottom: 8px; transition: transform .3s; }
+.card:hover .card-img { transform: scale(1.15) rotate(-6deg); }
+.card-back-img { display: block; height: 70px; margin: 0 auto 8px; filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(90, 20, 60, .4)); }
+.emoji-combo { display: inline-flex; font-size: 2.3rem; }
+.emoji-combo span { display: inline-block; animation: wobble 1s ease-in-out infinite; }
+.emoji-combo span:nth-child(2) { animation-delay: -.33s; }
+.emoji-combo span:nth-child(3) { animation-delay: -.66s; }
 .card-back { background: linear-gradient(160deg, var(--pink), #c58bff); color: #fff; transform: rotateY(180deg); font-size: .92rem; font-weight: 600; line-height: 1.35; }
 
 /* Crisis */
@@ -182,8 +189,8 @@ body {
 .meme-box.has-img .svg-cat { display: none; }
 .svg-cat { width: 150px; height: 128px; position: relative; }
 .svg-cat svg { width: 100%; height: 100%; }
-.angry-cat { animation: rage .12s linear infinite; filter: drop-shadow(0 0 18px rgba(255, 0, 0, .8)) hue-rotate(-20deg) saturate(1.4); }
-.angry-cat svg { filter: sepia(1) saturate(6) hue-rotate(-40deg) brightness(.95); }
+.alien-princess { width: 240px; height: 210px; position: relative; animation: rage .35s linear infinite; filter: drop-shadow(0 0 16px rgba(255, 95, 162, .75)); }
+.alien-princess svg { width: 100%; height: 100%; }
 @keyframes rage { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-3px, 1px) rotate(-3deg); } 50% { transform: translate(3px, -1px) rotate(2deg); } 75% { transform: translate(-1px, 2px) rotate(-2deg); } }
 .brows { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); font-size: 2.6rem; opacity: .95; }
 .steam { position: absolute; right: -14px; top: -10px; font-size: 2rem; animation: blink .4s infinite; }
@@ -219,8 +226,9 @@ body {
 .quiz-progress span.done { background: var(--pink-deep); }
 .quiz-card h3 { font-size: 1.25rem; margin-bottom: 18px; line-height: 1.4; }
 .quiz-options { display: flex; flex-direction: column; gap: 10px; }
-.quiz-opt { font-family: inherit; font-size: 1.02rem; font-weight: 600; padding: 12px 16px; border-radius: 16px; border: 3px solid var(--pink-soft); background: var(--cream); color: var(--ink); cursor: pointer; transition: all .2s; }
-.quiz-opt:hover { border-color: var(--pink); transform: scale(1.02); }
+.quiz-opt { font-family: inherit; font-size: 1.02rem; font-weight: 600; padding: 12px 16px; border-radius: 16px; border: 3px solid var(--pink-soft); background: var(--cream); color: var(--ink); cursor: pointer; transition: border-color .2s, background-color .2s, color .2s, scale .2s; }
+.quiz-opt:hover { border-color: var(--pink); scale: 1.02; }
+.quiz-opt.wrong { background: #eee; color: #999; border-color: #ddd; text-decoration: line-through; }
 .quiz-opt.picked { background: var(--pink); color: #fff; border-color: var(--pink-deep); }
 .quiz-opt:disabled { cursor: default; }
 .quiz-feedback { min-height: 1.5em; margin: 14px 0 8px; font-weight: 700; color: var(--pink-deep); }
