@@ -38,8 +38,8 @@
     </defs>
   </svg>
 
+  <div id="mood-sky" aria-hidden="true"></div>
   <div id="bg-layer" aria-hidden="true"></div>
-  <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <button id="music-toggle" class="hidden" aria-label="Toggle music">🎵</button>
   <button id="back-btn" class="back-btn hidden" aria-label="Go back to the previous page">← Back</button>
@@ -218,31 +218,44 @@
 
     <!-- PAGE 10: Celebration -->
     <section class="page celebrate" id="page-yes">
+      <div class="garden" id="garden" aria-hidden="true"></div>
+      <canvas class="swarm-canvas" id="swarm-canvas" aria-hidden="true"></canvas>
       <div class="celebrate-text">
-        <h2 class="okiii">OKIIII!!! 💖</h2>
+        <h2 class="okiii">Okiii 💖</h2>
         <p class="saved">🌏 EARTH IS SAVED 🌏</p>
         <p class="couple">Rahul <span class="beat">❤</span> Ahn Thu</p>
         <p class="small-note">The Andromeda fleet has retreated. NASA has cancelled all flood alerts. 🌊✅ kkk 😆</p>
       </div>
       <div class="fleet-retreat" aria-hidden="true">🛸 🛸 🛸</div>
+      <div class="swarm-stage" id="swarm-stage"><p class="swarm-caption" id="swarm-caption"></p></div>
       <div class="meme-box dance">
         <img class="meme-img" src="assets/memes/dancing-cat.gif" alt="dancing cat meme" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()" />
         <div class="svg-cat dancing-cat"><svg viewBox="0 0 200 170"><use href="#kitty" /></svg></div>
         <div class="speech small">Ahnthuism forever! 🙏💖</div>
       </div>
-      <div class="song-picker">
+      <div class="mood-radar" id="mood-radar">
+        <div class="radar-panel hidden" id="radar-panel">
+          <div class="mini-radar"><div class="radar-sweep"></div><span class="blip"></span></div>
+          <div class="radar-read">
+            <p class="radar-status" id="radar-status"></p>
+            <p class="mood-name" id="mood-name"></p>
+            <p class="mood-desc" id="mood-desc"></p>
+            <p class="mood-song" id="mood-song"></p>
+          </div>
+        </div>
         <div class="song-player hidden" id="song-player"></div>
-        <div class="song-list hidden" id="song-list"></div>
-        <button class="cute-btn small" id="songs-toggle">🎶 Pick our song</button>
+        <div class="mood-chips hidden" id="mood-chips"></div>
+        <button class="cute-btn small" id="radar-btn">📡 Mood radar: scan Ahn Thu</button>
       </div>
     </section>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="js/music.js"></script>
-  <script src="js/particles.js"></script>
+  <script src="js/portrait-data.js"></script>
+  <script src="js/swarm.js"></script>
+  <script src="js/garden.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
