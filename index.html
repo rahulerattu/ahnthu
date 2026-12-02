@@ -175,6 +175,30 @@
 
     <!-- PAGE 7: Plot twist -->
     <section class="page dark scroll" id="page-twist">
+      <div class="oumuamua" aria-hidden="true">
+        <div class="oumuamua-drift">
+          <div class="oumuamua-glow"></div>
+          <svg class="oumuamua-ship" viewBox="0 0 300 60">
+            <defs>
+              <linearGradient id="oum-body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffc79e" />
+                <stop offset=".45" stop-color="#c06a42" />
+                <stop offset="1" stop-color="#4a2014" />
+              </linearGradient>
+              <radialGradient id="oum-light" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#b8fff0" />
+                <stop offset="1" stop-color="#33ff99" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path d="M8 31 C40 15 110 12 160 14 C215 16 270 20 293 29 C272 40 215 46 158 47 C100 48 40 45 8 31 Z" fill="url(#oum-body)" />
+            <path d="M30 27 C80 19 150 18 210 21 M60 38 C120 42 190 41 250 36" stroke="#f3c9a8" stroke-opacity=".35" stroke-width="1.5" fill="none" />
+            <circle cx="70" cy="34" r="2" fill="#2a120a" /><circle cx="190" cy="25" r="2.5" fill="#2a120a" /><circle cx="235" cy="35" r="1.6" fill="#2a120a" />
+            <g class="oum-lights">
+              <circle cx="110" cy="31" r="6" fill="url(#oum-light)" /><circle cx="150" cy="31" r="6" fill="url(#oum-light)" /><circle cx="190" cy="31" r="6" fill="url(#oum-light)" />
+            </g>
+          </svg>
+        </div>
+      </div>
       <div class="news-badge">📡 SIGNAL DETECTED</div>
       <h2 class="section-title light">Incoming transmission from Andromeda…</h2>
       <div class="transmission">

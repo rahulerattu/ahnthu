@@ -1,9 +1,9 @@
 // 2D particle swarm for the celebration: a galaxy, then a globe, then an artistic
-// stipple portrait of Ahn Thu (js/portrait-data.js) whose colours and pose follow her mood.
+// stipple portrait of Ahn Thu (js/portrait-data.js), drawn as a soft grayscale photo whose pose follows her mood.
 const Swarm = (() => {
   let cvs, ctx, stage, raf = 0, W = 0, H = 0, dpr = 1, N = 0, NP = 0;
   let x, y, vx, vy, k, sz, bucket, gR, gA, gArm, lon, lat, land, pu, pv, pt, pdark, cheek, au, av;
-  let phase = 'galaxy', phaseT = 0, shade = 0, swirl = 0, t0 = 0, timers = [], onPhase = null;
+  let phase = 'galaxy', phaseT = 0, shade = 0, photo = 0, swirl = 0, t0 = 0, timers = [], onPhase = null;
   const NB = 24;
   const pal = Array.from({ length: NB }, () => [255, 255, 255]);
   let palTarget = pal.map((c) => c.slice());
@@ -26,6 +26,7 @@ const Swarm = (() => {
     rosy: false, twinkle: 0, pivotTop: false, items: [],
   };
   let mood = { ...defaults };
+  const grayscale = { main: ['#b4b4b4', '#ffffff'], feat: ['#0e0e0e', '#4a4a4a'], blush: ['#c8c8c8', '#f2f2f2'] };
   function setPalette(p) {
     palTarget = [...grad(p.main, 12), ...grad(p.feat, 4), ...grad(p.blush, 4), ...grad(p.acc, 4)];
   }
@@ -88,7 +89,7 @@ const Swarm = (() => {
 
   function setPhase(p) {
     phase = p; phaseT = performance.now() / 1000; swirl = 1;
-    if (p === 'portrait') { setPalette(mood); setupAccessories(); } else setPalette(palettes[p]);
+    if (p === 'portrait') { setPalette({ ...mood, ...grayscale }); setupAccessories(); } else setPalette(palettes[p]);
     if (onPhase) onPhase(p);
   }
 
@@ -147,20 +148,34 @@ const Swarm = (() => {
     bg.addColorStop(0, `rgba(12,4,24,${shade})`); bg.addColorStop(0.6, `rgba(12,4,24,${shade * 0.7})`); bg.addColorStop(1, 'rgba(12,4,24,0)');
     ctx.fillStyle = bg;
     ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
-    ctx.globalCompositeOperation = 'lighter';
-    const tw = m.twinkle && phase === 'portrait';
+    const isPortrait = phase === 'portrait';
+    photo = isPortrait ? Math.min(1, Math.max(0, (now - phaseT - 1.5) / 3)) : 0;
+    if (photo > 0.01) {
+      // Mid-gray "print" behind the dots: dark dots shade hair and features, light dots add highlights.
+      ctx.save();
+      ctx.translate(cx + ox, cy + oy + pivY); ctx.rotate(ang); ctx.scale(sc, sc); ctx.translate(0, -pivY);
+      ctx.filter = `blur(${Math.round(pw * 0.015)}px)`;
+      ctx.globalAlpha = photo;
+      ctx.fillStyle = '#8f8f8f';
+      ctx.fillRect(-pw * 0.47, -ph * 0.47, pw * 0.94, ph * 0.94);
+      ctx.restore();
+    }
+    ctx.globalCompositeOperation = isPortrait ? 'source-over' : 'lighter';
+    const tw = m.twinkle && isPortrait, dot = pw * 0.006 * photo, soft = Math.round(pw * 0.008 * photo);
+    if (soft) ctx.filter = `blur(${soft}px)`;
     for (let b = 0; b < NB; b++) {
       const c = pal[b];
       ctx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
       ctx.beginPath();
       for (let i = 0; i < N; i++) {
         if (bucket[i] !== b) continue;
-        let s = sz[i] * dpr;
+        let s = sz[i] * dpr + (i < NP ? dot * sz[i] : 0);
         if (tw && (i % 7 === 0)) s *= 1 + Math.sin(t * 6 + i) * m.twinkle;
         ctx.rect(x[i] - s / 2, y[i] - s / 2, s, s);
       }
       ctx.fill();
     }
+    ctx.filter = 'none';
     ctx.globalCompositeOperation = 'source-over';
   }
 
@@ -191,7 +206,7 @@ const Swarm = (() => {
         sz[i] = 1.2 + Math.random() * 1.1;
       } else sz[i] = 1.4 + Math.random() * 1.6;
     }
-    t0 = performance.now() / 1000;
+    t0 = performance.now() / 1000; photo = 0;
     setPhase('galaxy');
     timers.push(setTimeout(() => setPhase('globe'), 6000), setTimeout(() => setPhase('portrait'), 12500));
     frame();
@@ -205,7 +220,7 @@ const Swarm = (() => {
 
   function setMood(params) {
     mood = { ...defaults, ...params };
-    if (phase === 'portrait' && raf) { setPalette(mood); setupAccessories(); swirl = 0.6; }
+    if (phase === 'portrait' && raf) { setPalette({ ...mood, ...grayscale }); setupAccessories(); swirl = 0.6; }
   }
 
   function burst() {
