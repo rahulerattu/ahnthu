@@ -445,10 +445,13 @@
   pageLeave['page-question'] = resetQuestion;
 
   /* ---------------- Page 10: Celebration ---------------- */
-  let partyTimer = null;
+  let partyTimer = null, musicStarted = false;
   function sayYes() {
-    Music.start();
-    $('#music-toggle').classList.remove('hidden', 'muted');
+    if (!musicStarted) {
+      musicStarted = true;
+      Music.start();
+      $('#music-toggle').classList.remove('hidden', 'muted');
+    }
     go('page-yes');
   }
   function fireworks() {
