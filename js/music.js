@@ -108,5 +108,54 @@ const Music = (() => {
     o.start(); o.stop(ctx.currentTime + dur + 0.02);
   }
 
-  return { start, toggle, beep, unlock, isPlaying: () => playing };
+  let noiseBuf = null;
+  function noise(start, dur, { vol = 0.06, from = 800, to = 3000, q = 1.2 } = {}) {
+    if (!noiseBuf) {
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noiseBuf;
+    f.type = 'bandpass'; f.Q.value = q;
+    f.frequency.setValueAtTime(from, start);
+    f.frequency.exponentialRampToValueAtTime(to, start + dur);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.linearRampToValueAtTime(vol, start + dur * 0.3);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    src.connect(f).connect(g).connect(ctx.destination);
+    src.start(start, Math.random() * 0.5); src.stop(start + dur + 0.05);
+  }
+  function blip(freq, start, dur, { type = 'sine', vol = 0.06, to = null } = {}) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, start);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, start + dur);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.linearRampToValueAtTime(vol, start + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(start); o.stop(start + dur + 0.02);
+  }
+  const arp = (t, notes, gap, opts) => notes.forEach((f, i) => blip(f, t + i * gap, 0.5, { type: 'triangle', vol: 0.05, ...opts }));
+
+  // Sound effects for clicks and story moments.
+  function sfx(name) {
+    unlock();
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.01;
+    switch (name) {
+      case 'pop': blip(520, t, 0.09, { to: 980, vol: 0.07 }); break;
+      case 'tick': blip(1400, t, 0.05, { vol: 0.05 }); blip(2100, t + 0.04, 0.07, { vol: 0.04 }); break;
+      case 'flip': noise(t, 0.18, { vol: 0.08, from: 600, to: 4000 }); blip(1500, t + 0.15, 0.06, { vol: 0.04 }); break;
+      case 'whoosh': noise(t, 0.45, { vol: 0.05, from: 300, to: 2500, q: 0.8 }); break;
+      case 'paper': for (let i = 0; i < 4; i++) noise(t + i * 0.07, 0.12, { vol: 0.06, from: 2500 + i * 400, to: 5000, q: 2 }); break;
+      case 'chime': arp(t, [1046.5, 1318.5, 1568, 2093], 0.09, { type: 'sine', vol: 0.05 }); break;
+      case 'sparkle': arp(t, [1568, 2093, 2637, 3136, 2637], 0.05, { type: 'sine', vol: 0.035 }); break;
+      case 'unlock': blip(400, t, 0.08, { type: 'square', vol: 0.03 }); arp(t + 0.1, [523, 659, 784, 1046], 0.08); break;
+      case 'fanfare': arp(t, [523, 659, 784, 1046, 784, 1046, 1318], 0.11, { vol: 0.06 }); noise(t + 0.7, 0.6, { vol: 0.04, from: 4000, to: 8000 }); break;
+    }
+  }
+
+  return { start, toggle, beep, sfx, unlock, isPlaying: () => playing };
 })();

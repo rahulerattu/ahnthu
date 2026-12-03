@@ -46,6 +46,7 @@
     currentPage.style.transform = '';
     next.classList.add('active');
     next.scrollTop = 0;
+    Music.sfx('whoosh');
     currentPage = next;
     floaterMode = next.classList.contains('dark') ? 'space' : id === 'page-yes' ? 'party' : 'cute';
     if (hasGSAP) gsap.fromTo(next, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)', clearProps: 'transform,opacity' });
@@ -80,7 +81,7 @@
   };
   $('#heart-btn').addEventListener('click', () => {
     Music.unlock();
-    Music.beep(988, 0.15, 'sine', 0.08);
+    Music.sfx('unlock');
     $('.heart-lock').textContent = '🔓';
     if (hasGSAP) gsap.to('#heart-btn', { scale: 1.6, opacity: 0, duration: 0.6, ease: 'power2.in', onComplete: () => go('page-loading') });
     else go('page-loading');
@@ -270,7 +271,7 @@
     };
     sync();
     const flip = () => {
-      card.classList.toggle('flipped'); sync(); Music.beep(1200, 0.06, 'sine', 0.05);
+      card.classList.toggle('flipped'); sync(); Music.sfx('flip');
       cardsEl.querySelectorAll('.tap-pointer').forEach((p) => p.remove());
     };
     card.addEventListener('click', flip);
@@ -436,7 +437,8 @@
       checklist: [
         'Love Ahn Thu 24x7 💗',
         'Make Ahn Thu laugh "kkk" every single day 😆',
-        'Be yourself, explore the world and send pictures to Ahn Thu 📸',
+        'Be yourself and travel around the world ✈️🌍',
+        'Rigorously learn Vietnamese 🇻🇳📚',
         'Cook Pho with the secret recipe whenever she\'s hungry 🍜',
         'Always share the last bite of dessert 🍰',
         'Listen to all her stories, even the very long ones 👂',
@@ -491,7 +493,7 @@
             boxes.forEach((b) => b.parentNode.classList.toggle('picked', b.checked));
           } else label.classList.toggle('picked', e.target.checked);
           const ticked = boxes.filter((b) => b.checked).length;
-          if (e.target.checked) Music.beep(700 + ticked * 40, 0.06, 'sine', 0.05);
+          if (e.target.checked) { Music.sfx('tick'); Music.beep(700 + ticked * 40, 0.06, 'sine', 0.04); }
           if (ticked === boxes.length) quizDone(item);
           else {
             nb.classList.add('locked');
@@ -567,39 +569,48 @@
 
   /* ---------------- Page 8: Love letter ---------------- */
   const letter = [
-    'Before you, my days were sentences without verbs:',
-    'they existed, but they never really moved.',
-    'Then you walked into my life with your perfect smile,',
-    'your Hello Kitty everything and your gentle heart,',
-    'and taught me that “đẹp” means beautiful.',
-    'But no dictionary on Earth (or in Andromeda)',
-    'has a word big enough for you.',
-    '*',
-    'When you play the piano, my heart learns the rhythm.',
-    'When you laugh “kkk”, the stars forget to twinkle.',
-    'When you say “Okiiii”, the whole universe agrees.',
-    '*',
-    'You fit into my life like the last piece of a puzzle',
-    'I didn\'t even know was missing.',
-    'You are calm when I am chaos, soft when the world is loud,',
-    'and somehow you make ordinary days feel like festivals.',
-    'Even your ninja excuses are cute. Even your sleepy yawns are adorable.',
-    'Even the blue whale in your diary seems to smile at me.',
-    '*',
-    'Together we are a perfect recipe:',
-    'your kindness and my silly jokes,',
-    'your paintings and my love letters,',
-    'your piano and my loudest applause.',
-    'Scientists have checked the numbers twice:',
-    'we are the best couple in the whole universe. 🧪💞',
-    '*',
-    'I want to walk slow roads with you, share every bowl of pho,',
-    'watch cherry blossoms fall and auroras dance,',
-    'build snowmen, wave at penguins, and maybe fly to Mars,',
-    'and write you a love letter on every page of our story.',
-    '*',
-    'So here is my one wish, my sweet Goddess of Cuteness:',
-    'let me spend every day making you smile. Anh yêu em. 💗',
+    "Blablabla.. I deleted some of the cringy romantic stuff I wrote earlier lol 🙈 so unusual....",
+    "But you just know that I have a big crush on you right... 😳 it's an open secret already for a month noww... 🤫",
+    "I think you know it from the day I called you “flawless teacher”... do you remember? 👩‍🏫✨",
+    "I was sooo panicked that day when you took time to reply 😰 and then I be like let's postpone our class... but then the next day we learned the cute song 🎶",
+    "I was just trying to be cold a little bit 🧊... calm my excitement down...",
+    "In reality my heart is melting 🫠 whenever I see you and think about you....",
+    "You are just sooooooooo beautiful 😍 and perfect in every perspective....",
+    "I forget the whole world exists when I am with you... 🌍💫",
+    "How can someone be so absolutely perfect... Literally a dream come true. 🌈",
+    "*",
+    "Your simple happy reaction can somehow make my ordinary days feel like Tết festival 🧧🎆",
+    "Every cute part of your life makes me smile 😊.. Even the cute blue whale in your diary seems to smile at me 🐋",
+    "Together we are a perfect recipe 👩‍🍳.. It's like I am the bánh mì bread 🥖 and you are the chemical sausage inside 🌭... Best combination everrrrr 😆",
+    "*",
+    "your kindness and my silly jokes, 🤭",
+    "your paintings and my love letters, 🎨💌",
+    "your piano and my loudest applause. 🎹👏",
+    "Scientists have checked all the parameters twice 🔬, Mathematics says: sin²(Ahn Thu) + cos²(Rahul) = Perfection (1) 📐",
+    "we are going to be the best couple in the whole universe, in past, present and future, and in all the extra dimensions out there 🧪💞",
+    "*",
+    "I want to walk slow roads with you 🛤️, eat many bowls of Pho 🍜,",
+    "watch cherry blossoms fall 🌸 and auroras dance 🌌, build snowmen ⛄, wave at penguins 🐧, and maybe fly to Mars in future 🚀,",
+    "and make every page of your diary feel like a love letter from now on 📔💕",
+    "Somehow, every tiny detail about you gives me another reason to fall in love. 🥰",
+    "If I had to choose my favourite place in this entire universe, I wouldn't choose Earth 🌏, Andromeda 🛸, or even Mars 🔴.",
+    "You know where the Heaven is in Ahnthuism 🙏. I'd choose wherever you are. 💗",
+    "*",
+    "So here is my wish, my Goddess of Cuteness 👑:",
+    "let me spend every day making you not just smile but laugh out loud... kkk 😂",
+    "Let me be a stand-up comedian 🎤 when you need to cheer up.....",
+    "When you are confused about something, I am the ultimate guide, like an ancient scholar full of wisdom 📜🧙‍♂️",
+    "When you are stressed out, I am the Minh Huang legendary warrior who has sworn to protect your peace ⚔️🛡️....",
+    "When you need some motivation, I am your cheerleader 📣🎉....",
+    "Anh yêuuuuu emmmmm 💗",
+  ];
+  const letterPs = [
+    "Out of all the people I could have met, all the places I could have been, and all the millions of possibilities the universe had to offer 🌌, I'm really, really happy to find Ahnnn Thuuuuuuuu 🥹💖",
+    "*",
+    "When you laugh “kkk,” even the plants 🌿, animals 🐼, birds 🐦, butterflies 🦋, mountains 🏔️, planets 🪐, asteroids ☄️ and stars ⭐ all seem to laugh.",
+    "And when you say “Okiiii,” I swear the entire universe takes it as an Okiiii lol 😆....",
+    "I have been searching for the missing piece of the puzzle all my life 🧩, but my search is finally over... The puzzle is solved.... ✅",
+    "All it needs now is your Okiiii 🥺 and I will take care of everything. 💪💗",
   ];
   function makeHenna(el) {
     const petals = [];
@@ -614,9 +625,11 @@
       <circle cx="50" cy="50" r="2.5" fill="#a0461e"/></svg>`;
   }
   document.querySelectorAll('.henna').forEach(makeHenna);
-  $('#letter-body').innerHTML = letter
+  const letterHtml = (lines) => lines
     .map((l, i, arr) => (l === '*' ? '' : `<p class="${arr[i - 1] === '*' ? 'gap' : ''}">${l}</p>`))
     .join('');
+  $('#letter-body').innerHTML = letterHtml(letter);
+  $('#letter-ps').innerHTML = letterHtml(letterPs);
   pageEnter['page-letter'] = () => {
     $('#envelope').classList.remove('hidden', 'open');
     $('#letter').classList.add('hidden');
@@ -626,7 +639,8 @@
     const env = $('#envelope');
     if (env.classList.contains('open')) return;
     env.classList.add('open');
-    Music.beep(1046, 0.2, 'sine', 0.08);
+    Music.sfx('paper');
+    setTimeout(() => Music.sfx('chime'), 450);
     await sleep(700);
     if (hasGSAP) await gsap.to(env, { y: 80, opacity: 0, duration: 0.5 });
     env.classList.add('hidden');
@@ -708,6 +722,7 @@
   /* ---------------- Page 10: Celebration ---------------- */
   let partyTimer = null, musicStarted = false;
   function sayYes() {
+    Music.sfx('fanfare');
     if (!musicStarted) {
       musicStarted = true;
       Music.start();
@@ -745,7 +760,7 @@
   const phaseCaptions = {
     galaxy: '✨ First, the universe made a galaxy…',
     globe: '🌏 …then a whole world (look, Vietnam is glowing 💖)…',
-    portrait: '…but the most beautiful thing in it is Ahn Thu 💖',
+    heart: '…and all of it became one big heart for Ahn Thu 💖',
   };
   pageEnter['page-yes'] = () => {
     document.body.classList.add('party');
@@ -759,7 +774,7 @@
         onPhase: (p) => {
           cap.textContent = phaseCaptions[p];
           if (hasGSAP) gsap.fromTo(cap, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8 });
-          if (p === 'portrait') setTimeout(() => {
+          if (p === 'heart') setTimeout(() => {
             if (currentPage.id !== 'page-yes') return;
             $('#mood-radar').classList.add('ready');
             if (hasGSAP) gsap.from('#radar-btn', { scale: 0, duration: 0.7, ease: 'elastic.out(1, .5)' });
@@ -781,22 +796,26 @@
     Garden.stop();
     document.body.classList.remove('party');
   };
-  $('#page-yes').addEventListener('click', (e) => { if (!e.target.closest('button, .mood-radar')) Swarm.burst(); });
+  $('#page-yes').addEventListener('click', (e) => { if (!e.target.closest('button, .mood-radar')) { Swarm.burst(); Music.sfx('sparkle'); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, a.cute-btn');
+    if (b && !b.disabled && !['no-btn', 'yes-btn', 'heart-btn'].includes(b.id)) Music.sfx('pop');
+  }, true);
 
   /* ---------------- Mood radar: 9 moods, 10 songs ---------------- */
   const moods = [
     { id: 'peaceful', emoji: '🎹', name: 'Peaceful Piano Heart', desc: 'Calm, soft and dreamy, like her fingers on piano keys.',
       songs: [['River Flows in You', 'Yiruma', '7maJOI3QMu0'], ['Turning Season (cover)', 'Kawai Yuto', '4Pm6UpwN1FQ']],
       sky: 'radial-gradient(ellipse at 50% 110%, #c4b5fd 0%, #6d5bd0 30%, #2a2266 65%, #0f0c2e 100%)', petal: '#c4b5fd', wings: ['#e9d5ff', '#a5b4fc'], floaters: ['🎵', '🎶', '🎹', '🌙', '✨'],
-      swarm: { main: ['#3b2a7a', '#a99cff', '#f4f0ff'], feat: ['#7c6cff', '#d6ccff'], acc: ['#cfc6ff', '#ffffff'], sway: 3, swayHz: 0.12, smile: 0.3, twinkle: 0.4, items: [{ g: '🎶', u: 0.95, v: 0.1, s: 0.32 }] } },
+      swarm: { main: ['#3b2a7a', '#a99cff', '#f4f0ff'], feat: ['#7c6cff', '#d6ccff'], acc: ['#cfc6ff', '#ffffff'], sway: 3, swayHz: 0.12, twinkle: 0.4, items: [{ g: '🎶', u: 0.95, v: 0.1, s: 0.32 }] } },
     { id: 'blooming', emoji: '🌸', name: 'Blooming Flower', desc: 'Gentle and sunny, a little flower painted in morning light.',
       songs: [['Một Nhành Hoa', 'Xanh · GRIN MUSIC', 'NESo6eYnFOM']],
       sky: 'radial-gradient(ellipse at 50% 110%, #ffd6a5 0%, #ff8fab 30%, #a3416f 65%, #3a1430 100%)', petal: '#ffb3c6', wings: ['#fff3b0', '#ffb3c6'], floaters: ['🌸', '🌼', '🌷', '☀️', '🦋'],
-      swarm: { main: ['#7a2c4a', '#ffa6c1', '#fff6d6'], feat: ['#ff6f91', '#ffd1dc'], acc: ['#ff8fb1', '#fff3b0'], smile: 0.6, rosy: true, sway: 2.5, swayHz: 0.2, items: [{ g: '🌸', u: 0.8, v: 0.06, s: 0.38 }] } },
+      swarm: { main: ['#7a2c4a', '#ffa6c1', '#fff6d6'], feat: ['#ff6f91', '#ffd1dc'], acc: ['#ff8fb1', '#fff3b0'], sway: 2.5, swayHz: 0.2, items: [{ g: '🌸', u: 0.8, v: 0.06, s: 0.38 }] } },
     { id: 'kdrama', emoji: '💞', name: 'K-drama Romance', desc: 'Heart fluttering like the last episode of a love story.',
       songs: [['I Believe (My Sassy Girl OST)', 'Shin Seung-hun', 'TG4LGkRjoeQ']],
       sky: 'radial-gradient(ellipse at 50% 110%, #ff6b8b 0%, #c2185b 30%, #5c0a35 65%, #1e0412 100%)', petal: '#ff4d6d', wings: ['#ff4d6d', '#ffc2d1'], floaters: ['💕', '💞', '💌', '🌹', '💗'],
-      swarm: { main: ['#7a0f3a', '#ff5c8a', '#ffe3ec'], feat: ['#ff1f5a', '#ff9fb8'], blush: ['#ff2e63', '#ff9fb8'], acc: ['#ff3b6b', '#ffd1dc'], rosy: true, tilt: -6, pulse: 0.05, pulseHz: 1.1, smile: 0.5, items: [{ g: '💕', u: 0.9, v: 0.08, s: 0.34 }] } },
+      swarm: { main: ['#7a0f3a', '#ff5c8a', '#ffe3ec'], feat: ['#ff1f5a', '#ff9fb8'], blush: ['#ff2e63', '#ff9fb8'], acc: ['#ff3b6b', '#ffd1dc'], tilt: -6, pulse: 0.05, pulseHz: 1.1, items: [{ g: '💕', u: 0.9, v: 0.08, s: 0.34 }] } },
     { id: 'empress', emoji: '👑', name: 'Warrior Empress', desc: 'Brave and unstoppable, ruler of the steppes and of Rahul\'s heart.',
       songs: [['Chinggis Khaanii Magtaal', 'Batzorig Vaanchig', 'p_5yt5IX38I']],
       sky: 'radial-gradient(ellipse at 50% 110%, #ffb347 0%, #d1495b 30%, #5a1a1a 65%, #1a0808 100%)', petal: '#ffb347', wings: ['#ffcc33', '#e85d04'], floaters: ['🏹', '🐎', '🦅', '⚔️', '👑'],
@@ -808,19 +827,19 @@
     { id: 'fiesta', emoji: '💃', name: 'Fiesta Dance', desc: 'Hips swaying, cannot sit still. ¡Vamos a bailar!',
       songs: [['Tutu (cover)', 'Alma Zarza', '-5FLbHqHmw4']],
       sky: 'radial-gradient(ellipse at 50% 110%, #ffd166 0%, #ef476f 30%, #6a1b6e 65%, #200a26 100%)', petal: '#ff7b54', wings: ['#06d6a0', '#ffd166'], floaters: ['💃', '🎉', '🌶️', '🎶', '🪇'],
-      swarm: { main: ['#6a1b3a', '#ff7b54', '#fff0d1'], feat: ['#06d6a0', '#a7f3d0'], acc: ['#ffd166', '#ff7b54'], shimmy: 0.06, shimmyHz: 0.9, sway: 5, swayHz: 0.9, smile: 0.8, items: [{ g: '🌺', u: 0.82, v: 0.05, s: 0.38 }] } },
+      swarm: { main: ['#6a1b3a', '#ff7b54', '#fff0d1'], feat: ['#06d6a0', '#a7f3d0'], acc: ['#ffd166', '#ff7b54'], shimmy: 0.06, shimmyHz: 0.9, sway: 5, swayHz: 0.9, items: [{ g: '🌺', u: 0.82, v: 0.05, s: 0.38 }] } },
     { id: 'silly', emoji: '🤪', name: 'Silly kkk Mode', desc: 'Giggles at 200%. Everything is funny. kkk kkk kkk',
       songs: [['แค่โสด (Kae Sod)', 'SOLOIST feat. Rap Isan', 'dNA1XVyYbLk']],
       sky: 'radial-gradient(ellipse at 50% 110%, #a3e635 0%, #d946ef 35%, #4c1d95 70%, #12052e 100%)', petal: '#a3e635', wings: ['#a3e635', '#f0abfc'], floaters: ['🤪', '😆', '🕺', '🍌', '😜'],
-      swarm: { main: ['#4c1d95', '#e879f9', '#f7fee7'], feat: ['#84cc16', '#d9f99d'], acc: ['#a3e635', '#f0abfc'], tilt: 4, sway: 10, swayHz: 0.7, bounce: 0.03, bounceHz: 2, jitter: 2.5, smile: 1, items: [{ g: 'kkk', u: 0.5, v: -0.05, s: 0.6 }] } },
-    { id: 'diva', emoji: '✨', name: 'Chandelier Diva', desc: 'Fearless and dramatic, swinging from the chandelier!',
+      swarm: { main: ['#4c1d95', '#e879f9', '#f7fee7'], feat: ['#84cc16', '#d9f99d'], acc: ['#a3e635', '#f0abfc'], tilt: 4, sway: 10, swayHz: 0.7, bounce: 0.03, bounceHz: 2, jitter: 2.5, items: [{ g: 'kkk', u: 0.5, v: -0.05, s: 0.6 }] } },
+    { id: 'weirdo', emoji: '🙃', name: 'Crazy Weirdo', desc: 'Totally unhinged and proud of it, swinging from the chandelier like nobody is watching!',
       songs: [['Chandelier', 'Sia', '2vjPBrBU-TM']],
-      sky: 'radial-gradient(ellipse at 50% 20%, #94a3b8 0%, #334155 35%, #0f172a 70%, #020617 100%)', petal: '#e2e8f0', wings: ['#e0f2fe', '#cbd5e1'], floaters: ['💎', '✨', '🕯️', '🎭', '⭐'],
-      swarm: { main: ['#1e293b', '#a5c8e8', '#ffffff'], feat: ['#7dd3fc', '#e0f2fe'], acc: ['#ffffff', '#bae6fd'], pivotTop: true, sway: 7, swayHz: 0.35, twinkle: 0.7, items: [{ g: '💎', u: 0.5, v: -0.06, s: 0.34 }] } },
+      sky: 'radial-gradient(ellipse at 50% 20%, #94a3b8 0%, #334155 35%, #0f172a 70%, #020617 100%)', petal: '#e2e8f0', wings: ['#e0f2fe', '#cbd5e1'], floaters: ['🙃', '🤡', '🦄', '🎭', '👽'],
+      swarm: { main: ['#1e293b', '#a5c8e8', '#ffffff'], feat: ['#7dd3fc', '#e0f2fe'], acc: ['#ffffff', '#bae6fd'], pivotTop: true, sway: 7, swayHz: 0.35, twinkle: 0.7, jitter: 1.2, items: [{ g: '🙃', u: 0.5, v: -0.06, s: 0.34 }] } },
     { id: 'yodel', emoji: '🏔️', name: 'Yodel Giggles', desc: 'Yodel-ay-ee-hoo! Happy echoes bouncing off the mountains.',
       songs: [['That\'s Real Yodel', 'Sofia Shkidchenko', '49uYID_s7nY']],
       sky: 'radial-gradient(ellipse at 50% 110%, #86efac 0%, #22a06b 30%, #1e4f6b 65%, #0b1e33 100%)', petal: '#fde68a', wings: ['#fde68a', '#86efac'], floaters: ['🐐', '🏔️', '🧀', '🎶', '🐄'],
-      swarm: { main: ['#14532d', '#86efac', '#f0fdf4'], feat: ['#38bdf8', '#bae6fd'], acc: ['#ffffff', '#fde68a'], bounce: 0.05, bounceHz: 1.6, sway: 3, swayHz: 0.8, smile: 0.7, items: [{ g: '🐐', u: 0.95, v: 0.12, s: 0.34 }] } },
+      swarm: { main: ['#14532d', '#86efac', '#f0fdf4'], feat: ['#38bdf8', '#bae6fd'], acc: ['#ffffff', '#fde68a'], bounce: 0.05, bounceHz: 1.6, sway: 3, swayHz: 0.8, items: [{ g: '🐐', u: 0.95, v: 0.12, s: 0.34 }] } },
   ];
   const radarStatus = [
     'Scanning smile curvature… 😊', 'Measuring kkk frequency… 😆', 'Checking pho levels… 🍜', 'Reading the eyebrow-ometer… 🤨',
