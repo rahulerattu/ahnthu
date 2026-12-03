@@ -7,10 +7,10 @@ Built with plain HTML, CSS and JavaScript plus [GSAP](https://gsap.com/) (animat
 ## Storyline
 
 1. **Click to open my heart**: a pulsing locked heart.
-2. **Cuteness loading…**: the progress bar goes past 100% to "CUTENESS OVERFLOW".
-3. **Heart unlocked**: flip cards with couple goals (moonlight walks, Rahul's secret-recipe Pho, Mars, cherry blossoms, snowman, aurora, Antarctic penguins and more). An animated pointer shows where to tap.
-4. **The fake crisis**: Andromeda's alien fleet invades Earth out of jealousy, and an angry cat-general yells "NEIN!".
-5. **The dossier**: a scanner analyses the reader (identity: Ahn Thu, location: Saigon), then a top secret file revealing the "suspect" is the Goddess of Cuteness hiding on Earth as a low-key Vietnamese teacher.
+2. the progress bar goes past 100% to "CUTENESS OVERFLOW".
+3. flip cards with couple goals (moonlight walks, Rahul's secret-recipe Pho, Mars, cherry blossoms, snowman, aurora, Antarctic penguins and more). An animated pointer shows where to tap.
+4. * Andromeda's alien fleet invades Earth out of jealousy, and an angry cat-general yells "NEIN!".
+5. a scanner analyses the reader (identity: Ahn Thu, location: Saigon), then a top secret file revealing the "suspect" is the Goddess of Cuteness hiding on Earth as a low-key Vietnamese teacher.
 6. **Security quiz**: silly questions where every answer is correct, ending with an Ahnthuism checklist that unlocks only when every box is ticked.
 7. **The plot twist**: Andromeda, the UN and NASA all request Ahn Thu to accept Rahul as her boyfriend and save Earth together.
 8. **Love letter**: an envelope opens to Rahul's letter (with a P.S.) and mandala decorations.
